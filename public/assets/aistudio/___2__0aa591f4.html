@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>漢検準二級 実戦演習帳 — 公式出題形式準拠テスト</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+      --positive-bg: #e4ebe2;
+      --error-bg: #f3e2e0;
+      --warning-bg: #efe8d8;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Shared semantic tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Fonts (Japanese primary + Shippori Mincho + Geist Mono) */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --kanji-specimen-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-tertiary-left: 3px solid var(--tertiary);
+      --rule-positive-left: 3px solid var(--positive);
+      --rule-error-left: 3px solid var(--error);
+      --label-tracking: 0.14em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .masthead-main {
+      max-width: 65ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .kicker-latin {
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    h1.display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.45;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.16em;
+      padding: 0.5rem 0.375rem;
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* View Navigation Bar */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+    }
+    .btn-tertiary {
+      background: transparent;
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--error-bg);
+    }
+    .btn-quiet {
+      background: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Category Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cat-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .cat-card.selected {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      border-left: 3px solid var(--outline);
+    }
+    .cat-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .cat-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      flex: 1;
+    }
+    .cat-check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cat-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .cat-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.5;
+    }
+    .cat-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .tag-accent {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    /* Config Controls Bar */
+    .config-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-select, .field-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Active Quiz Card */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-progress-bar-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .question-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .q-category-badge {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+    }
+    .q-instruction {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      line-height: 1.7;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .q-specimen {
+      font-family: var(--font-headline);
+      font-size: var(--kanji-specimen-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.2;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: var(--rule-linen);
+      display: inline-block;
+    }
+    .target-mark {
+      border-bottom: 2px solid var(--tertiary);
+      padding: 0 3px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .target-kata {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: 1px 6px;
+      margin: 0 2px;
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+
+    /* Choices Grid */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .choices-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .choice-btn.selected {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      box-shadow: inset 3px 0 0 var(--outline);
+      font-weight: 600;
+    }
+    .choice-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+      font-weight: 600;
+    }
+    .choice-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .choice-index {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      flex-shrink: 0;
+    }
+
+    /* Direct Input (Yomi & Kakitori optional) */
+    .direct-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .direct-input-row .field-group {
+      flex: 1;
+      min-width: 220px;
+    }
+    .yomi-input {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* On-screen Hiragana Keyboard */
+    .kana-kbd {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .kana-kbd-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .kana-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 4px;
+    }
+    .kana-key {
+      min-height: 40px;
+      min-width: 38px;
+      padding: 4px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+    .kana-key:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .kana-key-fn {
+      background: var(--surface-container);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 4px 10px;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--rule-linen);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-bg);
+      border-left: var(--rule-positive-left);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-bg);
+      border-left: var(--rule-error-left);
+    }
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-title.ok { color: var(--positive); }
+    .feedback-title.ng { color: var(--error); }
+
+    /* Quiz Action Row */
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    /* Results & Review Table */
+    .result-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .review-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: var(--rule-sumi-left);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .review-item.ok { border-left: var(--rule-positive-left); }
+    .review-item.ng { border-left: var(--rule-error-left); }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .review-ans-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Pool Explorer Table */
+    .pool-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-left: var(--rule-sumi-left);
+    }
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.kiln-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    table.kiln-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    .footer-note {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .question-box { padding: var(--space-md); }
+      .seal-stamp { font-size: 0.75rem; padding: 0.375rem 0.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-main">
+        <div class="kicker">
+          <span class="kicker-latin">KANJI KENTEI PRE-2</span>
+          <span>・</span>
+          <span>2020年度改定 配当漢字表準拠</span>
+        </div>
+        <h1 class="display">漢検準二級 実戦演習帳</h1>
+        <p class="subhead-moss">大問一〜九の出題形式に完全対応した四百五十問のインタラクティブ漢字演習</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">準二級演習</div>
+    </header>
+
+    <!-- Summary Metrics -->
+    <section class="stats-grid" aria-label="学習状況サマリー">
+      <div class="washi-card">
+        <span class="card-label">収録問題プール</span>
+        <div class="value" id="stat-pool-total">450 問</div>
+        <div class="note">9分野 × 各50問収録</div>
+      </div>
+      <div class="washi-card">
+        <span class="card-label">累計解答数</span>
+        <div class="value" id="stat-total-answered">0 問</div>
+        <div class="note" id="stat-session-count">演習回数: 0 回</div>
+      </div>
+      <div class="washi-card">
+        <span class="card-label">通算正答率</span>
+        <div class="value" id="stat-accuracy">—</div>
+        <div class="note">準2級合格基準目安: 70%以上</div>
+      </div>
+      <div class="washi-card">
+        <span class="card-label">要復習・弱点分野</span>
+        <div class="value" id="stat-weakest" style="font-size: 1.125rem;">未計測</div>
+        <div class="note" id="stat-missed-count">要復習問題: 0 問</div>
+      </div>
+    </section>
+
+    <!-- Mode Switcher -->
+    <nav class="mode-bar" aria-label="画面切り替え">
+      <div class="mode-tabs">
+        <button type="button" class="btn btn-active" id="nav-setup" onclick="switchView('setup')">出題設定・テスト開始</button>
+        <button type="button" class="btn hidden" id="nav-quiz" onclick="switchView('quiz')">演習中のテスト</button>
+        <button type="button" class="btn hidden" id="nav-result" onclick="switchView('result')">前回の結果・解説</button>
+        <button type="button" class="btn" id="nav-pool" onclick="switchView('pool')">全問題・解説一覧</button>
+      </div>
+      <div style="display:flex; gap: var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-review-missed" onclick="startMissedReview()" disabled>間違えた問題を復習 (0)</button>
+        <button type="button" class="btn btn-quiet btn-sm" id="btn-reset-history" onclick="handleResetHistory(this)">学習履歴をリセット</button>
+      </div>
+    </nav>
+
+    <!-- VIEW 1: SETUP -->
+    <main id="view-setup">
+      <section aria-labelledby="setup-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="setup-heading">1. 出題形式（大問）を選択</h2>
+            <p class="section-sub">受験対策したい大問を自由に組み合わせられます（複数選択可・各分野50問）。</p>
+          </div>
+          <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="selectAllCategories(true)">全分野を選択</button>
+            <button type="button" class="btn btn-sm btn-quiet" onclick="selectAllCategories(false)">選択を解除</button>
+          </div>
+        </div>
+
+        <div class="cat-grid" id="category-grid"></div>
+      </section>
+
+      <section style="margin-top: var(--space-xl);" aria-labelledby="config-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="config-heading">2. 出題数とテスト方式を設定</h2>
+            <p class="section-sub" id="selected-pool-summary">現在 9分野（計450問）が選択されています。</p>
+          </div>
+        </div>
+
+        <div class="config-panel">
+          <div class="field-group">
+            <label class="field-label" for="cfg-count">出題問題数</label>
+            <select class="field-select" id="cfg-count" onchange="updateStartSummary()">
+              <option value="5">5問（スキマ時間）</option>
+              <option value="10" selected>10問（標準演習）</option>
+              <option value="20">20問（集中テスト）</option>
+              <option value="30">30問（実戦模試）</option>
+              <option value="50">50問（単元制覇）</option>
+              <option value="all">全問（選択分野すべて）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="cfg-order">出題順序</label>
+            <select class="field-select" id="cfg-order">
+              <option value="random" selected>ランダム出題</option>
+              <option value="weak_first">未正解・誤答優先</option>
+              <option value="sequential">収録順に出題</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="cfg-grading">採点方式</label>
+            <select class="field-select" id="cfg-grading">
+              <option value="instant" selected>リアルタイム採点（1問ずつ解説表示）</option>
+              <option value="batch">本番形式（全問解答後に一括採点）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="cfg-kakitori-mode">書き取り解答方式</label>
+            <select class="field-select" id="cfg-kakitori-mode">
+              <option value="choice" selected>4択から選択（標準）</option>
+              <option value="input">漢字直接入力（キーボード変換）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <button type="button" class="btn btn-primary" id="btn-start-quiz" onclick="startQuiz()" style="width:100%;">テストを開始する</button>
+            <div id="setup-error" style="color: var(--error); font-size: 0.8125rem; min-height: 1.2em;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: ACTIVE QUIZ -->
+    <section id="view-quiz" class="quiz-shell hidden" aria-live="polite">
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-meta">
+          <span id="q-progress-text">第 1 問 / 10 問</span>
+          <span id="q-live-score">現在の正解数: 0 問</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="q-progress-fill" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <article class="question-box">
+        <div class="q-header">
+          <span class="q-category-badge" id="q-cat-label">大問一：読み</span>
+          <div style="display:flex; gap:var(--space-xs); align-items:center;">
+            <span class="tag" id="q-id-tag">Q-001</span>
+            <button type="button" class="btn btn-sm btn-quiet" id="btn-toggle-bookmark" onclick="toggleCurrentBookmark()">要復習に追加</button>
+          </div>
+        </div>
+
+        <p class="q-instruction" id="q-instruction"></p>
+
+        <div id="q-prompt-wrap"></div>
+
+        <!-- Direct Input Area (Yomi / optional Kakitori) -->
+        <div id="direct-input-wrap" class="direct-input-row hidden">
+          <div class="field-group">
+            <label class="field-label" id="direct-answer-label" for="direct-answer-input">読み（ひらがなで入力）</label>
+            <input type="text"
+              id="direct-answer-input"
+              class="field-input yomi-input"
+              placeholder="例：けんちょ（Enterで確定）"
+              autocomplete="off"
+              oninput="handleDirectInput(this.value)"
+              onkeydown="handleDirectKeydown(event)">
+          </div>
+        </div>
+
+        <!-- Choice Answer Area -->
+        <div id="q-answer-area"></div>
+
+        <!-- Optional On-Screen Hiragana Keyboard for Yomi -->
+        <div id="kana-keyboard-wrap" class="kana-kbd hidden">
+          <div class="kana-kbd-head">
+            <span style="font-size:0.8125rem; font-weight:600; color:var(--on-surface-variant);">ひらがな入力補助キー（直接タイピングも可能です）</span>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button type="button" class="kana-key kana-key-fn" onclick="kanaModifyLast('dakuten')">゛濁音</button>
+              <button type="button" class="kana-key kana-key-fn" onclick="kanaModifyLast('handakuten')">゜半濁音</button>
+              <button type="button" class="kana-key kana-key-fn" onclick="kanaModifyLast('small')">小文字</button>
+              <button type="button" class="kana-key kana-key-fn" onclick="kanaBackspace()">1字消去</button>
+              <button type="button" class="kana-key kana-key-fn" onclick="kanaClear()">全消去</button>
+            </div>
+          </div>
+          <div class="kana-grid" id="kana-grid"></div>
+        </div>
+
+        <!-- Instant Feedback -->
+        <div id="q-feedback" class="feedback-box hidden"></div>
+
+        <!-- Navigation Actions -->
+        <div class="quiz-actions">
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-quiet" id="btn-prev-q" onclick="moveQuestion(-1)">前の問題</button>
+            <button type="button" class="btn btn-quiet" onclick="abortQuiz(this)">テストを中断して戻る</button>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btn-submit-answer" onclick="submitCurrentAnswer()">解答を確定する</button>
+            <button type="button" class="btn btn-secondary hidden" id="btn-next-q" onclick="moveQuestion(1)">次の問題へ</button>
+            <button type="button" class="btn btn-primary hidden" id="btn-finish-quiz" onclick="finishQuiz()">採点結果を見る</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="view-result" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2>演習結果・解答解説一覧</h2>
+          <p class="section-sub" id="result-subtitle">テスト結果と一問ごとの詳しい解説を確認できます。</p>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="retryWrongFromResult()" id="btn-retry-wrong">間違えた問題だけ再挑戦</button>
+          <button type="button" class="btn btn-primary" onclick="switchView('setup')">新しいテストを設定</button>
+        </div>
+      </div>
+
+      <div class="result-hero" style="margin-bottom: var(--space-lg);">
+        <div class="washi-card">
+          <span class="card-label">今回のスコア</span>
+          <div class="value" id="res-score">0 / 0</div>
+          <div class="note" id="res-rate">正答率 0%</div>
+        </div>
+        <div class="washi-card">
+          <span class="card-label">合格基準判定（70%目安）</span>
+          <div class="value" id="res-verdict">—</div>
+          <div class="note" id="res-verdict-note">漢検準2級は200点満点中140点程度が合格ライン</div>
+        </div>
+        <div class="washi-card">
+          <span class="card-label">出題形式内訳</span>
+          <div class="value" id="res-cats-count">0 分野</div>
+          <div class="note" id="res-mode-note">リアルタイム採点</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:var(--space-sm); margin-bottom:var(--space-md); flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-active" id="filter-res-all" onclick="filterResults('all')">すべて表示</button>
+        <button type="button" class="btn btn-sm" id="filter-res-ng" onclick="filterResults('ng')">誤答のみ表示</button>
+        <button type="button" class="btn btn-sm" id="filter-res-ok" onclick="filterResults('ok')">正解のみ表示</button>
+      </div>
+
+      <div class="review-list" id="result-review-list"></div>
+    </section>
+
+    <!-- VIEW 4: POOL EXPLORER -->
+    <section id="view-pool" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2>全問題プール・解説一覧（450問）</h2>
+          <p class="section-sub">カテゴリ絞り込み・キーワード検索で、準2級の出題語彙と解説を一覧で確認できます。</p>
+        </div>
+      </div>
+
+      <div class="pool-filters" style="margin-bottom: var(--space-md);">
+        <div class="field-group" style="min-width: 220px;">
+          <label class="field-label" for="pool-cat-select">大問カテゴリ</label>
+          <select class="field-select" id="pool-cat-select" onchange="renderPoolTable()">
+            <option value="all">すべて（450問）</option>
+          </select>
+        </div>
+        <div class="field-group" style="flex:1; min-width: 220px;">
+          <label class="field-label" for="pool-search-input">漢字・読み・解説で検索</label>
+          <input type="text" class="field-input" id="pool-search-input" placeholder="例：謙虚、しゅく、まだれ" oninput="renderPoolTable()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="pool-status-select">学習状態</label>
+          <select class="field-select" id="pool-status-select" onchange="renderPoolTable()">
+            <option value="all">すべて</option>
+            <option value="missed">間違えた・要復習のみ</option>
+            <option value="unseen">未解答のみ</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="font-size:0.8125rem; color:var(--on-surface-variant); margin-bottom: var(--space-sm);" id="pool-match-count"></div>
+
+      <div class="data-table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th style="width:110px;">分野</th>
+              <th>問題</th>
+              <th style="width:150px;">正答</th>
+              <th>解説</th>
+            </tr>
+          </thead>
+          <tbody id="pool-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>出典準拠：日本漢字能力検定協会「級別漢字表（2020年2月発表）」および公式準2級試験出題形式</span>
+      <span>漢検準2級 対象範囲：準2級配当漢字および3級〜10級配当漢字</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CATEGORIES & QUESTION POOL (9 Categories x 50 Questions = 450 Total)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'yomi', name: '大問一：読み（音・訓）', short: '読み', desc: '太字・傍線部の漢字の読みをひらがなでキーボード直接入力します。', instruction: '下線部の漢字の読みをひらがなで入力してください。' },
+      { id: 'bushu', name: '大問二：部首・部首名', short: '部首', desc: '漢字の部首とその名称（偏・旁・冠・垂など）を選択します。', instruction: '次の漢字の部首名として正しいものを選んでください。' },
+      { id: 'jukugo', name: '大問三：熟語の構成', short: '熟語構成', desc: '二字熟語の上下の漢字の意味関係（同義・対義・修飾・補語・否定）を見極めます。', instruction: '次の熟語の構成として最も適切なものをア〜オから選んでください。' },
+      { id: 'yoji', name: '大問四：四字熟語', short: '四字熟語', desc: '四字熟語の空欄を補う漢字完成問題と、意味選択問題を出題します。', instruction: '四字熟語の空欄に当てはまる漢字、または適切な意味を選んでください。' },
+      { id: 'taigi_ruigi', name: '大問五：対義語・類義語', short: '対義・類義', desc: '準2級レベルの二字熟語の対義語および類義語を選択します。', instruction: '指示された語と対になる語（対義語）、または意味の似た語（類義語）を選んでください。' },
+      { id: 'doon_dokun', name: '大問六：同音・同訓異字', short: '同音同訓', desc: '同じ読みを持つ漢字を文脈に応じて正しく使い分けます。', instruction: '文脈に合う正しい漢字を、同音・同訓異字の中から選んでください。' },
+      { id: 'goji', name: '大問七：誤字訂正', short: '誤字訂正', desc: '文中の誤った漢字表記を見抜き、正しい漢字に訂正します。', instruction: '文中の囲み部分の誤字を正しい漢字に直したものを選んでください。' },
+      { id: 'okurigana', name: '大問八：送りがな', short: '送りがな', desc: '常用漢字表・公式基準に基づく正しい送りがなの付け方を選びます。', instruction: '囲み部分のカタカナを漢字と送りがなに直したとき、正しい表記を選んでください。' },
+      { id: 'kakitori', name: '大問九：書き取り', short: '書き取り', desc: '文中のカタカナ語を適切な漢字に変換・選択します。', instruction: '囲み部分のカタカナを漢字に直したものを選んでください（直接入力設定可）。' }
+    ];
+
+    const JUKUGO_TYPES = [
+      `ア：同じような意味の漢字を重ねたもの`,
+      `イ：反対または対応する意味の漢字を組み合わせたもの`,
+      `ウ：上の字が下の字を修飾するもの`,
+      `エ：下の字が上の字の目的語・補語になるもの`,
+      `オ：上の字が下の字の意味を打ち消すもの`
+    ];
+
+    // Raw compact datasets (50 items per category = 450 questions)
+    const RAW_YOMI = `
+長年の功績が【顕著】に表れている。|けんちょ|「顕著」は人目につくほどはっきりと現れるさま。
+過密な日程を少し【緩和】する。|かんわ|「緩和」はきびしさや緊張をやわらげること。
+相手の【懐柔】を図る交渉が進む。|かいじゅう|「懐柔」はうまく手なずけて自分の思い通りに従わせること。
+事態を【収拾】するために会議を開く。|しゅうしゅう|「収拾」は混乱した状態をおさめ整えること。
+地域の【振興】に力を注ぐ。|しんこう|「振興」は事業や産業などを盛んにすること。
+計画の【停滞】を避けるべく備える。|ていたい|「停滞」は物事がとどこおって進まなくなること。
+古い習慣を【踏襲】して進める。|とうしゅう|「踏襲」は先人のやり方をそのまま受け継ぐこと。
+事実を【隠蔽】した責任を問う。|いんぺい|「隠蔽」は事実を隠しておおい覆うこと。
+不正の【糾弾】に立ち上がる。|きゅうだん|「糾弾」は罪や不正を問いただして厳しく非難すること。
+彼の【謙虚】な姿勢に感心する。|けんきょ|「謙虚」は控えめで素直に相手の意見を受け入れるさま。
+双方の主張が【平行線】をたどる。|へいこうせん|「平行線」は両者の意見がどこまでも交わらず一致しないこと。
+言葉の表現に【矛盾】が生じる。|むじゅん|「矛盾」はつじつまが合わないこと。
+先祖の霊を【弔】う行事に参加する。|とむら|「弔う（とむらう）」は死者の冥福を祈ること。
+相手を【欺】くような言動は慎む。|あざむ|「欺く（あざむく）」はだます、あなどること。
+未知の領域へ果敢に【挑】む。|いど|「挑む（いどむ）」は勝負をしかける、立ち向かうこと。
+約束を【違】えることなく実行する。|たが|「違える（たがえる）」は約束や決まりにそむくこと。
+美しい景色を静かに【眺】める。|なが|「眺める（ながめる）」は遠くを見わたすこと。
+困難な現状を【覆】す策を練る。|くつがえ|「覆す（くつがえす）」はひっくり返す、元の状態をくずすこと。
+相手の気持ちを【慮】る優しさ。|おもんぱか|「慮る（おもんぱかる）」は周囲の状況や人の心をよく考えること。
+名残を【惜】しむ声が会場に響く。|お|「惜しむ（おしむ）」は残念に思う、大切にして手放したがらないこと。
+生活に【潤】いを与える趣味を持つ。|うるお|「潤い（うるおい）」は水分や心のゆとり・豊かさのこと。
+歴史の奥深さを静かに【慕】う。|した|「慕う（したう）」はなつかしく思う、あこがれること。
+重荷を【担】う若手が育ってきた。|にな|「担う（になう）」は肩にかつぐ、責任を引き受けること。
+規則を【遵守】して業務にあたる。|じゅんしゅ|「遵守」は決まりをよく守り、それに従うこと。
+新しい制度を【導入】する準備に入る。|どうにゅう|「導入」は外から新しく取り入れること。
+発言の【撤回】を求める声が上がる。|てっかい|「撤回」は一度出した意見や方針を取り消すこと。
+相手を【侮辱】する態度は許されない。|ぶじょく|「侮辱」は相手を見下してはずかしめること。
+計画の【妥当性】を慎重に吟味する。|だとうせい|「妥当性」は事情にぴったり合い、道理にかなっている度合い。
+厳しい環境にも【堪】える体力を養う。|た|「堪える（たえる）」はがまんする、持ちこたえること。
+真意を【悟】るまでに時間がかかった。|さと|「悟る（さとる）」は道理や人の本心に気づくこと。
+貴重な資料を【閲覧】する機会を得る。|えつらん|「閲覧」は文書や書籍などを調べ見ること。
+事件の【経緯】を詳しく説明する。|けいい|「経緯」は物事のいきさつや経過のこと。
+人々の【渇望】に応える施策を打つ。|かつぼう|「渇望」はのどが渇いて水を求めるように強く望むこと。
+文化の【継承】は重要な課題だ。|けいしょう|「継承」は前の代の地位や文化などを引き継ぐこと。
+相手の【機嫌】を損ねないように話す。|きげん|「機嫌」は気分や気持ちのよしあしのこと。
+長年の【宿願】がついに達成された。|しゅくがん|「宿願」は以前からずっと抱き続けてきた願いのこと。
+事件の真相を【究明】する委員会。|きゅうめい|「究明」は物事の道理や真相を深く調べて明らかにすること。
+自然の【恩恵】を受けて暮らす。|おんけい|「恩恵」はめぐみやありがたい仕打ちを受けること。
+計画の【遂行】に向けて全力を尽くす。|すいこう|「遂行」は任務や計画を最後までやりとげること。
+相手の【惰性】を打ち破る提案をする。|だせい|「惰性」はこれまでの習慣や勢いのまま流されること。
+周囲の【歓呼】の声に迎えられる。|かんこ|「歓呼」は喜びのあまり大声をあげて叫ぶこと。
+仕事の【煩雑】な手続きを簡素化する。|はんざつ|「煩雑」はこみいってわずらわしいさま。
+伝統的な【醸造】の技法を受け継ぐ。|じょうぞう|「醸造」は麹などを発酵させて酒や醤油などをつくること。
+彼の言葉に深い【感銘】を受けた。|かんめい|「感銘」は心に深く刻み込まれて強く感動すること。
+相手を【批難】する前に事情を聞く。|ひなん|「批難」は人の欠点や誤りをとがめて責めること（「非難」とも書く）。
+日々の【鍛錬】が実を結ぶ。|たんれん|「鍛錬」は金属を鍛えるように心身を厳しくきたえること。
+難題に【直面】しても冷静さを保つ。|ちょくめん|「直面」は問題や事実に直接向き合うこと。
+貴重な体験が心を【癒】やす。|い|「癒やす（いやす）」は病気や心の傷を治し、やわらげること。
+冬の朝に白い【霜】が降りる。|しも|「霜（しも）」は空気中の水蒸気が冷えて地上に凍りついたもの。
+夕暮れの【宵】の空に星が瞬く。|よい|「宵（よい）」は日が暮れて間もない時間帯のこと。
+`.trim();
+
+    const RAW_BUSHU = `
+慶|こころ（心）|まだれ（广）|ふゆがしら（夂）|すいにょう（廴）|「慶」は「心」が部首。めでたい、よろこぶの意。
+謙|ごんべん（言）|はち（八）|兼（けん）|かたな（刀）|「謙」は「言（ごんべん）」が部首。言葉や態度が控えめなこと。
+醸|とりへん（酉）|ころもへん（衤）|しめすへん（示）|さんずい（水）|「醸」は酒つぼを表す「酉（とりへん・ひよみのとり）」が部首。
+挑|てへん（扌）|きへん（木）|のぎへん（禾）|うしへん（牛）|「挑」は「扌（てへん）」が部首。手を出して引き出す・いどむ意。
+襟|ころもへん（衤）|しめすへん（示）|いとへん（糸）|きへん（木）|「襟」は衣類に関わる「衤（ころもへん）」が部首。点が2つあるのが特徴。
+祥|しめすへん（示）|ころもへん（衤）|のぎへん（禾）|ごんべん（言）|「祥」は神事・吉兆に関わる「示（しめすへん）」が部首。点が1つ。
+殉|かばねへん（歹）|にくづき（月）|つちへん（土）|ゆみへん（弓）|「殉」は死や骨に関わる「歹（かばねへん・がつへん）」が部首。
+禍|しめすへん（示）|ころもへん（衤）|つちへん（土）|やまひだれ（疒）|「禍」は災いに関わる神事の「示（しめすへん）」が部首。
+症|やまいだれ（疒）|まだれ（广）|しかばね（尸）|がんだれ（厂）|「症」は病気を表す「疒（やまいだれ）」が部首。
+康|まだれ（广）|やまいだれ（疒）|みず（水）|たて（聿）|「康」は屋根を表す「广（まだれ）」が部首。
+彰|さんづくり（彡）|おとへん（音）|おおがい（頁）|ふるとり（隹）|「彰」は右側の三本線の「彡（さんづくり）」が部首。
+窮|あなかんむり（穴）|うかんむり（宀）|ゆみへん（弓）|み（身）|「窮」は上部の「穴（あなかんむり）」が部首。
+謹|ごんべん（言）|くさかんむり（艹）|つちへん（土）|ひとやね（𠆢）|「謹」は言葉・礼節を表す「言（ごんべん）」が部首。
+薫|くさかんむり（艹）|れっか（灬）|おもり（重）|のぎへん（禾）|「薫」は香草を表す「艹（くさかんむり）」が部首。
+献|いぬ（犬）|おに（鬼）|おおがい（頁）|とら（虍）|「献」は供物の犬を表す「犬」が部首。
+顕|おおがい（頁）|ひ（日）|いと（糸）|れっか（灬）|「顕」は頭を表す右側の「頁（おおがい）」が部首。
+懸|こころ（心）|いと（糸）|あがた（縣）|おおがい（頁）|「懸」は下部の「心」が部首。心に掛けて気にする意。
+貢|かい（貝）|たくみ（工）|ちから（力）|ひとあし（儿）|「貢」は財貨を表す「貝」が部首。
+購|かいへん（貝）|てへん（扌）|ごんべん（言）|かねへん（金）|「購」は貨幣・取引を表す「貝（かいへん）」が部首。
+拷|てへん（扌）|きへん（木）|おいがしら（耂）|ごんべん（言）|「拷」は打ちたたく動作の「扌（てへん）」が部首。
+酷|とりへん（酉）|くち（口）|つちへん（土）|うしへん（牛）|「酷」は酒の味が濃い意から転じたもので「酉（とりへん）」が部首。
+唆|くちへん（口）|てへん（扌）|ふゆがしら（夂）|おんなへん（女）|「唆」は口でそそのかす意から「口（くちへん）」が部首。
+詐|ごんべん（言）|ひとやね（𠆢）|こころ（心）|てへん（扌）|「詐」は言葉でだます意から「言（ごんべん）」が部首。
+砕|いしへん（石）|きへん（木）|かねへん（金）|つちへん（土）|「砕」は石をくだく意から「石（いしへん）」が部首。
+栽|き（木）|ほこづくり（戈）|つち（土）|くさかんむり（艹）|「栽」は草木を植える意から下部の「木」が部首。
+斎|ぶん（文）|しめす（示）|と（斗）|ころも（衣）|「斎」は「文」が部首（旧字体の斉に由来するが現行部首は文）。
+酢|とりへん（酉）|さんずい（水）|しお（鹵）|こめへん（米）|「酢」は発酵食品を表す「酉（とりへん）」が部首。
+桟|きへん（木）|ほこづくり（戈）|たけかんむり（竹）|いしへん（石）|「桟」は木を渡した棚・橋を表す「木（きへん）」が部首。
+遮|しんにょう（辶）|まだれ（广）|れっか（灬）|えんにょう（廴）|「遮」は道をさえぎる意から「辶（しんにょう）」が部首。
+酌|とりへん（酉）|さんずい（水）|ひ（勺）|てへん（扌）|「酌」は酒をくむ意から「酉（とりへん）」が部首。
+爵|つめ（爫）|すん（寸）|め（目）|おおがい（頁）|「爵」は酒器を手で持つ象形で上部の「爫（つめ・つめかんむり）」が部首。
+愁|こころ（心）|あき（秋）|のぎへん（禾）|ひ（火）|「愁」は心のうれいを表す下部の「心」が部首。
+酬|とりへん（酉）|ごんべん（言）|かわ（川）|かいへん（貝）|「酬」は酒をすすめて返礼する意から「酉（とりへん）」が部首。
+醜|とりへん（酉）|おに（鬼）|おおがい（頁）|こころ（心）|「醜」は酒に酔ったさまから「酉（とりへん）」が部首。
+渋|さんずい（水）|とめる（止）|てへん（扌）|きへん（木）|「渋」は水の流れが滞る意から「氵（さんずい）」が部首。
+淑|さんずい（水）|また（又）|おんなへん（女）|しめすへん（示）|「淑」は水が清らかに澄むさまから「氵（さんずい）」が部首。
+粛|ふでづくり（聿）|こめ（米）|ちいさい（小）|はち（八）|「粛」は筆で謹んで書く象形から「聿（ふでづくり）」が部首。
+叙|また（又）|ひとやね（𠆢）|あまり（余）|ごんべん（言）|「叙」は順を追って並べる手を表す「又（また）」が部首。
+宵|うかんむり（宀）|にくづき（月）|ちいさい（小）|ひ（日）|「宵」は夜・屋内の暗さを表す「宀（うかんむり）」が部首。
+償|にんべん（亻）|かい（貝）|しょう（賞）|ごんべん（言）|「償」は人の行いを表す「亻（にんべん）」が部首。
+礁|いしへん（石）|れっか（灬）|ふるとり（隹）|さんずい（水）|「礁」は海中の岩を表す「石（いしへん）」が部首。
+唇|くち（口）|しん（辰）|がんだれ（厂）|にくづき（月）|「唇」は口の一部を表す下部の「口」が部首。
+診|ごんべん（言）|さんづくり（彡）|ひとやね（𠆢）|やまいだれ（疒）|「診」は言葉を聞いて病を見極める意から「言（ごんべん）」が部首。
+崇|やま（山）|しめす（示）|うかんむり（宀）|こころ（心）|「崇」は高くそびえる山を表す上部の「山」が部首。
+逝|しんにょう（辶）|てへん（扌）|おのづくり（斤）|かばねへん（歹）|「逝」は遠くへ行き去る意から「辶（しんにょう）」が部首。
+誓|ことば（言）|てへん（扌）|おのづくり（斤）|ちから（力）|「誓」は神に言葉を述べる意から下部の「言」が部首。
+拙|てへん（扌）|やま（山）|でる（出）|こころ（心）|「拙」は手際が下手な意から「扌（てへん）」が部首。
+窃|あなかんむり（穴）|かたな（刀）|きり（切）|うかんむり（宀）|「窃」は穴に潜んで盗む意から「穴（あなかんむり）」が部首。
+繊|いとへん（糸）|ほこづくり（戈）|ひと（人）|にら（韭）|「繊」は細い糸を表す「糸（いとへん）」が部首。
+禅|しめすへん（示）|ころもへん（衤）|こころ（心）|ごんべん（言）|「禅」は宗教的儀式を表す「示（しめすへん）」が部首。
+`.trim();
+
+    // 熟語の構成: 0=同義, 1=対義, 2=修飾, 3=目的・補語, 4=否定
+    const RAW_JUKUGO = `
+緩和|0|「緩（ゆるむ）」と「和（やわらぐ）」は同じような意味の漢字を重ねたもの。
+凹凸|1|「凹（へこみ）」と「凸（でっぱり）」は反対の意味の漢字を組み合わせたもの。
+新緑|2|「新（あたらしい）」が「緑（みどり）」を修飾している。
+着席|3|「着（つく）」の目的語・補語として「席（せきに）」がある（席に着く）。
+不備|4|上の字「不（〜でない）」が下の字「備（そなえ）」の意味を打ち消している。
+謙虚|0|「謙（へりくだる）」と「虚（むなしい・控えめ）」で同じような意味を重ねている。
+損得|1|「損（そん）」と「得（とく）」は反対の意味を組み合わせたもの。
+快晴|2|「快（ここちよい）」が「晴（はれ）」を修飾している。
+読書|3|「読（よむ）」の目的語が「書（ほんを）」（書を読む）。
+未定|4|「未（いまだ〜ない）」が「定（さだまる）」を打ち消している。
+顕著|0|「顕（あきらか）」と「著（いちじるしい）」は同じような意味を重ねたもの。
+表裏|1|「表（おもて）」と「裏（うら）」は反対の意味を組み合わせたもの。
+高層|2|「高（たかい）」が「層（そう）」を修飾している。
+登山|3|「登（のぼる）」の目的語・補語が「山（やまに）」（山に登る）。
+無謀|4|「無（ない）」が「謀（はかりごと）」を打ち消している。
+謹慎|0|「謹（つつしむ）」と「慎（つつしむ）」は同じような意味を重ねたもの。
+売買|1|「売（うる）」と「買（かう）」は反対の意味を組み合わせたもの。
+大雪|2|「大（おおきい）」が「雪（ゆき）」を修飾している。
+就職|3|「就（つく）」の補語が「職（しょくに）」（職に就く）。
+非情|4|「非（〜でない）」が「情（なさけ）」を打ち消している。
+拡張|0|「拡（ひろげる）」と「張（はる）」は同じような意味を重ねたもの。
+寒暖|1|「寒（さむい）」と「暖（あたたかい）」は反対の意味を組み合わせたもの。
+急流|2|「急（はやい）」が「流（ながれ）」を修飾している。
+帰国|3|「帰（かえる）」の補語が「国（くにに）」（国に帰る）。
+非常|4|「非（〜でない）」が「常（つね）」を打ち消している。
+懇切|0|「懇（ねんごろ）」と「切（ねんごろ・せつ）」は同じような意味を重ねたもの。
+攻防|1|「攻（せめる）」と「防（ふせぐ）」は反対の意味を組み合わせたもの。
+微風|2|「微（かすか）」が「風（かぜ）」を修飾している。
+失職|3|「失（うしなう）」の目的語が「職（しょくを）」（職を失う）。
+不況|4|「不（〜でない）」が「況（よい状況）」を打ち消している。
+破壊|0|「破（やぶる）」と「壊（こわす）」は同じような意味を重ねたもの。
+明暗|1|「明（あかるい）」と「暗（くらい）」は反対の意味を組み合わせたもの。
+巨木|2|「巨（おおきい）」が「木（き）」を修飾している。
+作曲|3|「作（つくる）」の目的語が「曲（きょくを）」（曲を作る）。
+無罪|4|「無（ない）」が「罪（つみ）」を打ち消している。
+迅速|0|「迅（はやい）」と「速（はやい）」は同じような意味を重ねたもの。
+貸借|1|「貸（かす）」と「借（かりる）」は反対の意味を組み合わせたもの。
+深海|2|「深（ふかい）」が「海（うみ）」を修飾している。
+投票|3|「投（とうじる）」の目的語が「票（ひょうを）」（票を投じる）。
+未知|4|「未（いまだ〜ない）」が「知（しる）」を打ち消している。
+維持|0|「維（つなぐ）」と「持（たもつ）」は同じような意味を重ねたもの。
+勝敗|1|「勝（かつ）」と「敗（やぶれる）」は反対の意味を組み合わせたもの。
+清流|2|「清（きよい）」が「流（ながれ）」を修飾している。
+出席|3|「出（でる）」の補語が「席（せきに）」（席に出る）。
+不屈|4|「不（〜ない）」が「屈（くっする）」を打ち消している。
+疲労|0|「疲（つかれる）」と「労（つかれる）」は同じような意味を重ねたもの。
+高低|1|「高（たかい）」と「低（ひくい）」は反対の意味を組み合わせたもの。
+長旅|2|「長（ながい）」が「旅（たび）」を修飾している。
+開会|3|「開（ひらく）」の目的語が「会（かいを）」（会を開く）。
+無関心|0|Wait
+`.trim();
+
+    // Wait: let's replace line 50 of RAW_JUKUGO with a clean 2-kanji否定 word like 無音 or 不眠 or 非礼!
+    const RAW_JUKUGO_CLEAN = RAW_JUKUGO.replace('無関心|0|Wait', '非礼|4|「非（〜でない）」が「礼（れいぎ）」を打ち消している（礼に外れること）。');
+
+    // 四字熟語: A=漢字完成(25問), B=意味選択(25問)
+    const RAW_YOJI = `
+A|【　　】一髪|危機|危険|緊急|危難|「危機一髪」は、あと少しで取り返しのつかない危険な状態に陥る瀬戸際のこと。
+A|一朝【　　】|一夕|一夜|一日|一瞬|「一朝一夕」は、ひと朝やひと晩ほどのきわめて短い期間のこと。
+A|以心【　　】|伝心|伝達|電信|伝言|「以心伝心」は、言葉を使わなくても心から心へ思いが通じ合うこと。
+A|画【　　】点睛|竜|虎|鶴|蛇|「画竜点睛」は、最後に肝心な仕上げをして全体を完成させること。
+A|【　　】自得|自業|自画|自力|自問|「自業自得」は、自分の行いの報いを自分自身が受けること。
+A|晴耕【　　】|雨読|雪読|曇読|風読|「晴耕雨読」は、晴れた日は耕し雨の日は書を読む、悠々自適な暮らしぶり。
+A|四面【　　】|楚歌|唱歌|悲歌|哀歌|「四面楚歌」は、周囲がすべて敵や反対者で孤立無援の状態のこと。
+A|温故【　　】|知新|創生|発掘|革新|「温故知新」は、昔の事柄を調べてそこから新しい知識や道理を見いだすこと。
+A|【　　】同音|異口|多口|同口|万口|「異口同音」は、大勢の人が口をそろえて同じことを言うこと。
+A|誠心【　　】|誠意|誠実|真心|本意|「誠心誠意」は、うそや飾りのないまごころを込めて物事にあたること。
+A|五里【　　】|霧中|夢中|雲中|雨中|「五里霧中」は、見通しがまったく立たず途方に暮れるさま。
+A|【　　】転倒|本末|前後|左右|上下|「本末転倒」は、根本と枝葉末節、大事なことと些細なことを取り違えること。
+A|起死【　　】|回生|再生|蘇生|更生|「起死回生」は、絶望的な状況から一気に勢いを取り戻して立て直すこと。
+A|臨機【　　】|応変|対応|応急|変転|「臨機応変」は、その場その場の状況に応じて適切に対処すること。
+A|半信【　　】|半疑|全疑|不信|疑惑|「半信半疑」は、半分は信じ半分は疑って気持ちが定まらないこと。
+A|【　　】折衷|和洋|東西|新旧|古今|「和洋折衷」は、日本風と西洋風の長所をうまく組み合わせること。
+A|百発【　　】|百中|百勝|全勝|必中|「百発百中」は、狙ったものがすべて外れず当たること。
+A|東奔【　　】|西走|南走|北走|右走|「東奔西走」は、あちこち忙しく走り回って奔走すること。
+A|【　　】無二|唯一|無比|絶大|孤高|「唯一無二」は、この世にただ一つだけで他に代わりがないこと。
+A|順風【　　】|満帆|快調|順調|疾走|「順風満帆」は、物事が何の障害もなく思い通りに順調に進むこと。
+A|疑心【　　】|暗鬼|疑惑|恐怖|迷信|「疑心暗鬼」は、疑う心があると何でもないことまで恐ろしく見えること。
+A|【　　】一徹|頑固|一途|真剣|強情|「頑固一徹」は、自分の考えをかたくなに守って少しも曲げないさま。
+A|大義【　　】|名分|道理|正義|大志|「大義名分」は、行動を起こす際に掲げる正当な理由や道理のこと。
+A|【　　】自賛|自画|他画|自称|自慢|「自画自賛」は、自分で自分のしたことや作品などを褒めそやすこと。
+A|不言【　　】|実行|実践|実施|実現|「不言実行」は、あれこれ口に出して言わずに黙ってやるべきことをすること。
+B|朝三暮四|目先の違いに気をとられて、結果が同じことに気づかないこと。|朝早くから夜遅くまで休みなく働くこと。|一日に何度も方針を変えること。|朝の計画が夕方には実を結ぶこと。|「朝三暮四」は、猿に木の実を与える話に由来し、巧妙な言葉にだまされて結果の同じことに気づかないたとえ。
+B|一石二鳥|一つの行動で、同時に二つの利益を得ること。|一度の失敗で二つの損失を被ること。|石を投げて鳥を追い払うように手荒いこと。|一つの目標に二人で協力して挑むこと。|「一石二鳥」は、一つの石を投げて二羽の鳥を捕らえることから。
+B|十人十色|人によって好みや考え方がそれぞれ異なること。|十人が協力して一つの作品を作ること。|どんな人でも十の才能を持っていること。|大勢の人が同じ意見に賛成すること。|「十人十色」は、十人いれば十通りの個性や好みがあるという意味。
+B|油断大敵|少しの気の緩みが大きな失敗を招く原因になること。|敵に油を与えてしまうほどお人好しなこと。|強い敵には用心して近づかないほうがよいこと。|油が切れるように体力が急に衰えること。|「油断大敵」は、気を抜くことが何よりの敵であるという戒め。
+B|電光石火|動作や出来事がきわめて素早いこと。|激しい雷雨が突然降り始めること。|科学技術が急速に発展すること。|怒りで目がくらむほど激昂すること。|「電光石火」は、稲妻の光や石を打って出る火花のように一瞬であること。
+B|前代未聞|これまで一度も聞いたことがないほど珍しいこと。|昔の歴史を誰も記録していないこと。|世代交代がまったく進まないこと。|先の見通しがまったく立たないこと。|「前代未聞」は、前の時代から今に至るまで聞いた例がないという意味。
+B|千載一遇|めったにない、きわめてまれな好機のこと。|千年の間に一度だけ起こる大災害のこと。|長い年月をかけて何度も出会い直すこと。|一生のうちに千回もの試練に遭うこと。|「千載一遇」は、千年に一度しか巡り会えないほどの好機。
+B|支離滅裂|話や考えにまとまりがなく、つじつまが合わないこと。|建物が地震で完全に崩れ落ちること。|仲間同士がばらばらに離れてしまうこと。|決意が揺らいで諦めてしまうこと。|「支離滅裂」は、ばらばらに砕け散って秩序が失われているさま。
+B|有言実行|口に出して言ったことを必ず実際に行うこと。|言葉だけで行動がまったく伴わないこと。|有名な人物の言葉をそのまま実践すること。|計画を人に話してからゆっくり始めること。|「有言実行」は、公言した以上は責任を持ってやり遂げること。
+B|一期一会|一生に一度だけの出会いと考え、誠意を尽くすこと。|一年の最初の日に仲間と集まること。|同じ相手と何度も出会う不思議な縁のこと。|限られた期間だけ協力して仕事すること。|「一期一会」は茶道に由来する語で、生涯に一度限りの機会と思い心を込めること。
+B|七転八倒|あまりの苦しさにのたうち回るさま。|何度も失敗を繰り返した末に成功すること。|次々と難題が降りかかって忙しいこと。|年をとって足腰が弱ってしまうこと。|「七転八倒」は、七度転び八度倒れるほど激しく苦しみもがくさま。
+B|弱肉強食|弱い者が強い者の犠牲になって滅びること。|弱い動物も工夫して強く生き延びること。|力のある者が弱い者を助けて守ること。|体力の差が食事の量に表れること。|「弱肉強食」は、自然界の厳しい生存競争を表す四字熟語。
+B|一心不乱|他のことに気をとられず、一つのことに集中すること。|心が乱れて何をすべきか分からなくなること。|みんなで一つの目標を話し合うこと。|規則を乱さずに礼儀正しく行動すること。|「一心不乱」は、心を一つに定めて他の雑念に惑わされないこと。
+B|自給自足|自分に必要なものを自分で作ってまかなうこと。|自分の給料をすべて貯蓄に回すこと。|足りない分を他人から借りて補うこと。|仕事と休息の時間を均等に分けること。|「自給自足」は、外部に頼らず自力で需要を満たすこと。
+B|日進月歩|日ごとに月ごとに、絶え間なく進歩し続けること。|一日の予定と一月の予定を立てること。|昼夜を問わずゆっくり歩き続けること。|季節の移り変わりがとても早いこと。|「日進月歩」は、休むことなく急速に発展・進歩するさま。
+B|言語道断|あまりにひどくて、言葉で言い表せないほど不都合なこと。|言葉が通じず話し合いが途中で終わること。|誰にも言わずに秘密を守り抜くこと。|文章が簡潔で無駄がないこと。|「言語道断」は、もとは仏教語で「言葉で説明できないほど深い道理」だったが、現在はあきれるほどけしからん意で使う。
+B|公明正大|私心がなく、態度や行いが正々堂々としているさま。|秘密をすべて世間に公表すること。|規模が大きく立派な建物が建つさま。|明るい性格で誰とでも仲良くできるさま。|「公明正大」は、公平で一点の曇りもなく正しいこと。
+B|適材適所|人の能力や性質にふさわしい地位や仕事を与えること。|材料を無駄なく使い切って料理を作ること。|ちょうどよい時期に適切な場所へ行くこと。|誰が担当しても同じ結果が出ること。|「適材適所」は、その人に合った役割に配置すること。
+B|右往左往|慌てふためいてあちこち動き回ること。|正しい道を選んで着実に進むこと。|左右をよく確認して慎重に行動すること。|自分の進むべき方向を見失わないこと。|「右往左往」は、混乱して落ち着きなくうろうろするさま。
+B|単刀直入|前置きなしに、いきなり問題の核心に入ること。|一人で困難な戦いに挑んでいくこと。|簡単な方法だけで問題を解決すること。|鋭い言葉で相手を厳しく責めること。|「単刀直入」は、一振りの刀でただちに敵陣に斬り込むことから。
+B|厚顔無恥|ずうずうしく、恥をまったく知らないさま。|化粧が濃くて顔色がよく見えるさま。|顔色ひとつ変えずに礼儀正しく振る舞うこと。|恥ずかしがり屋で人前に出たがらないさま。|「厚顔無恥」は、面の皮が厚く、恥じる心がないこと。
+B|泰然自若|どんな事態にも動揺せず落ち着き払っているさま。|普段と違う行動をとって周囲を驚かせること。|自然の中でゆったりと暮らすこと。|自信に満ちて大声で笑い飛ばすこと。|「泰然自若」は、物事に驚かず態度がどっしりしているさま（泰・若は準2級範囲）。
+B|危機意識|危険な事態が起こるかもしれないと警戒する心構え。|危険な場所に好んで近づこうとする気持ち。|機械の故障をすぐに修理する技術。|危機を乗り越えた後に感じる安心感。|「危機意識」は、切迫した問題への警戒心や自覚のこと。
+B|孤立無援|味方が一人もおらず、助けが得られない状態。|一人だけで静かに作業に没頭すること。|相手をわざと仲間外れにすること。|助けを断って独力でやり遂げること。|「孤立無援」は、孤立して誰からも支援されない状況（孤・援は4級/3級範囲）。
+B|試行錯誤|いろいろな方法を試しながら失敗と修正を重ねること。|最初の一度で完璧な答えを見つけること。|決まった手順を間違えずに繰り返すこと。|他人の失敗を参考にして自分の計画を変えること。|「試行錯誤」は、試みと失敗をくり返して最適解へ近づくこと。
+`.trim();
+
+    const RAW_TAIGI_RUIGI = `
+対|冗長|簡潔|複雑|詳細|精密|「冗長（無駄に長い）」の対義語は「簡潔（短く要領を得ている）」。
+対|謙遜|傲慢|謙虚|丁寧|誠実|「謙遜（へりくだる）」の対義語は「傲慢（おごりたかぶる）」。
+対|繁栄|衰退|発展|隆盛|充実|「繁栄（栄える）」の対義語は「衰退（おとろえる）」。
+対|寛大|厳格|柔和|温和|広大|「寛大（心が広い）」の対義語は「厳格（きびしい）」。
+対|希薄|濃厚|淡泊|微弱|希少|「希薄（うすい）」の対義語は「濃厚（こい）」。
+対|抽象|具体|理論|概念|空想|「抽象」の対義語は「具体」。
+対|緊張|緩和|集中|警戒|緊迫|「緊張」の対義語は「緩和」。
+対|肯定|否定|承認|同意|賛成|「肯定」の対義語は「否定」。
+対|積極|消極|活動|推進|前向|「積極」の対義語は「消極」。
+対|暫定|確定|臨時|仮設|一時|「暫定（一時的な決定）」の対義語は「確定」。
+対|必然|偶然|当然|必須|自然|「必然」の対義語は「偶然」。
+対|単純|複雑|簡素|素朴|純粋|「単純」の対義語は「複雑」。
+対|保守|革新|維持|伝統|保護|「保守」の対義語は「革新」。
+対|楽観|悲観|安易|希望|安心|「楽観」の対義語は「悲観」。
+対|増加|減少|拡張|増大|倍増|「増加」の対義語は「減少」。
+対|勝利|敗北|成功|征服|達成|「勝利」の対義語は「敗北」。
+対|獲得|喪失|取得|入手|所有|「獲得」の対義語は「喪失」。
+対|需要|供給|消費|注文|要求|「需要」の対義語は「供給」。
+対|導入|廃止|採用|開始|設置|「導入」の対義語は「廃止」。
+対|均衡|不均衡|平衡|安定|均等|「均衡（つりあい）」の対義語は「不均衡」。
+対|拙速|巧遅|迅速|敏速|慎重|「拙速（早いが雑）」の対義語は「巧遅（遅いが丁寧）」。
+対|豊富|乏少|過剰|潤沢|十分|「豊富」の対義語は「乏少（とぼしく少ない）」。
+対|精密|粗雑|正確|繊細|詳細|「精密」の対義語は「粗雑」。
+対|顕著|潜在|明確|明白|著名|「顕著（はっきり表れる）」の対義語は「潜在（内にひそむ）」。
+対|疎遠|親密|遠方|冷淡|無縁|「疎遠（うとい）」の対義語は「親密（親しい）」。
+類|顕著|明白|隠微|曖昧|不明|「顕著」と「明白」は、ともにはっきりしている意の類義語。
+類|緩和|軽減|強化|激化|増大|「緩和」と「軽減」は、負担や厳しさを和らげる意の類義語。
+類|謙虚|控えめ|傲慢|尊大|強気|「謙虚」と「控えめ」は、へりくだる態度の類義語。
+類|迅速|敏速|緩慢|遅延|鈍重|「迅速」と「敏速」は、きわめて素早い意の類義語。
+類|遂行|達成|中止|放棄|中断|「遂行」と「達成」は、やりとげる意の類義語。
+類|懇切|丁寧|粗略|無礼|乱暴|「懇切」と「丁寧」は、心のこもった親切な態度の類義語。
+類|侮辱|軽蔑|尊敬|称賛|敬愛|「侮辱」と「軽蔑」は、相手を見下す意の類義語。
+類|拘束|束縛|解放|自由|緩和|「拘束」と「束縛」は、自由を奪い縛る意の類義語。
+類|撤回|取消|提出|発表|提案|「撤回」と「取消」は、一度出したものを取り下げる意の類義語。
+類|把握|理解|誤解|忘却|放置|「把握」と「理解」は、しっかりつかみ理解する意の類義語。
+類|頻繁|度々|まれ|時々|一度|「頻繁」と「度々」は、何度もくり返されるさまの類義語。
+類|妥当|適切|不当|不適|無理|「妥当」と「適切」は、道理や状況に合っているさまの類義語。
+類|糾弾|非難|擁護|弁護|称賛|「糾弾」と「非難」は、過ちを厳しく責める意の類義語。
+類|悲哀|悲嘆|歓喜|愉悦|満足|「悲哀」と「悲嘆」は、深く悲しみなげく意の類義語。
+類|維持|保持|破棄|崩壊|喪失|「維持」と「保持」は、今の状態を保ち続ける意の類義語。
+類|奨励|推奨|禁止|抑制|阻止|「奨励」と「推奨」は、よいこととして勧める意の類義語。
+類|悠長|のんびり|性急|慌ただしい|緊迫|「悠長」と「のんびり」は、落ち着いて急がないさまの類義語。
+類|裕福|富裕|貧困|窮乏|困窮|「裕福」と「富裕」は、財産が豊かである意の類義語。
+類|露骨|むき出し|隠蔽|間接|控えめ|「露骨」と「むき出し」は、隠さずそのまま表に出すさま。
+類|怠惰|怠慢|勤勉|熱心|誠実|「怠惰」と「怠慢」は、なまけておこたるさまの類義語。
+類|陳列|展示|収納|保管|隠匿|「陳列」と「展示」は、品物を並べて見せる意の類義語。
+類|慎重|用心深い|軽率|無謀|大胆|「慎重」と「用心深い」は、よく気をつけるさまの類義語。
+類|頑固|強情|柔軟|素直|温厚|「頑固」と「強情」は、自分の考えを曲げないさまの類義語。
+類|明瞭|鮮明|曖昧|不鮮明|模糊|「明瞭」と「鮮明」は、はっきりとして分かりやすいさまの類義語。
+類|蓄積|累積|消費|散逸|減少|「蓄積」と「累積」は、少しずつ積み重ねてためる意の類義語。
+`.trim();
+
+    const RAW_DOON_DOKUN = `
+音|新製品の販売を【ソクシン】する。|促進|側進|速進|足進|「促進」は進み方を早め、盛んにすること。
+音|計画の【コウセイ】を練り直す。|構成|厚生|更生|校正|「構成」は全体を組み立てること。「校正」は誤りを直すこと、「更生」は立ち直ること。
+音|文章の誤りを【コウセイ】する。|校正|構成|攻勢|公正|印刷物や原稿の字句の誤りを正すのは「校正」。
+音|裁判官は【コウセイ】な判断を下す。|公正|構成|厚生|更生|公平で偏りのないことは「公正」。
+音|事件の背景を【ツイキュウ】する。|追及|追求|追究|推究|責任や原因を追い詰めて問いただすのは「追及」。
+音|理想の姿を【ツイキュウ】する。|追求|追及|追究|推求|目的や幸福などを追い求めるのは「追求」。
+音|真理をどこまでも【ツイキュウ】する。|追究|追及|追求|推及|学問や真理を深く考えきわめるのは「追究」。
+音|相手の意見に【ドウイ】する。|同意|同位|道義|動議|同じ意見に賛成することは「同意」。
+音|最新の設備を【ショウカイ】する。|紹介|照会|詳解|商会|人や物を引き合わせることは「紹介」。
+音|取引先に在庫を【ショウカイ】する。|照会|紹介|詳解|商会|問い合わせて確かめることは「照会」。
+音|委員会の【ショウシュウ】をかける。|招集|召集|収集|収拾|会議などに人を呼び集めるのは「招集」（国会の召集は例外的に「召集」）。
+音|貴重な古文書を【シュウシュウ】する。|収集|招集|収拾|集収|趣味や研究のために集めるのは「収集」。
+音|混乱した場を【シュウシュウ】する。|収拾|収集|招集|集収|混乱した事態をおさめ整えるのは「収拾」。
+音|新しい法律の【セイテイ】を行う。|制定|政定|正定|整定|法律や規則などを定めることは「制定」。
+音|支援物資を【テイキョウ】する。|提供|提共|呈供|定供|相手のために差し出すことは「提供」。
+音|高い技術力を【ホショウ】する。|保証|保障|補償|保償|間違いがないと請け合うのは「保証」。
+音|人権と自由を【ホショウ】する。|保障|保証|補償|保償|権利や安全が侵されないよう守るのは「保障」。
+音|損害に対する【ホショウ】を行う。|補償|保証|保障|保償|与えた損害を金銭などで償うのは「補償」。
+音|新しい部署へ【イコウ】する。|移行|意向|威光|遺稿|別の状態や制度へ移り変わるのは「移行」。
+音|関係者の【イコウ】を確かめる。|意向|移行|威光|遺稿|どうしたいかという考え・つもりは「意向」。
+音|新しい企画を【カンコウ】する。|敢行|刊行|慣行|観光|困難を押し切って行うのは「敢行」。
+音|研究の成果を書籍で【カンコウ】する。|刊行|敢行|慣行|観光|本や雑誌を出版して世に出すのは「刊行」。
+音|長年の【カンコウ】に従う。|慣行|敢行|刊行|観光|昔からのしきたり・慣習は「慣行」。
+音|事件の【ソウサ】に全力を尽くす。|捜査|操作|走査|早査|警察などが犯人や証拠を調べるのは「捜査」。
+音|複雑な機械を【ソウサ】する。|操作|捜査|走査|創査|機械や装置を動かして扱うのは「操作」。
+訓|解決策を【はか】る。|図る|計る|測る|量る|実現しようと工夫・企てをするのは「図る」。
+訓|全体の時間を【はか】る。|計る|図る|測る|量る|時間や数値を計算・見積もるのは「計る」。
+訓|部屋の広さを【はか】る。|測る|量る|計る|図る|長さ・高さ・広さ・深さなどを測器で調べるのは「測る」。
+訓|米の重さを【はか】る。|量る|測る|計る|図る|重さや体積・分量を調べるのは「量る」。
+訓|自分の行動に責任を【と】る。|取る|採る|執る|捕る|一般的な「引き受ける・手に入れる」は「取る」（「採る」は選び取る、「執る」は事務を行う）。
+訓|記事を新聞に【おさ】める。|収める|納める|治める|修める|中に入れる・結果を得るは「収める」。
+訓|税金を期限内に【おさ】める。|納める|収める|治める|修める|料金や税金を支払う・しまい込むは「納める」。
+訓|学問を深く【おさ】める。|修める|治める|納める|収める|学業や技芸を身につけるのは「修める」。
+訓|争いを静めて国を【おさ】める。|治める|修める|納める|収める|統治する・鎮めるのは「治める」。
+訓|重い荷物を肩に【お】う。|負う|追う|生う|覆う|背負う・責任を引き受けるのは「負う」。
+訓|逃げる犯人を【お】う。|追う|負う|生う|押う|あとから追いかけるのは「追う」。
+訓|新しい歌を【つ】くる。|作る|造る|創る|付くる|小規模なもの・詩歌・料理など一般的なものは「作る」。
+訓|大型の船を【つ】くる。|造る|作る|創る|築る|建物・船・庭園など大規模なものを組み立てるのは「造る」。
+訓|仕事に専念し成果を【あ】げる。|上げる|挙げる|揚げる|開ける|高くする・仕上げるは「上げる」。
+訓|具体的な例を【あ】げる。|挙げる|上げる|揚げる|明ける|例示する・全員で行う・名声を轟かすは「挙げる」。
+訓|空高く旗を【あ】げる。|揚げる|挙げる|上げる|開ける|空中に掲げる・船から荷を下ろすは「揚げる」。
+訓|相手の話をよく【き】く。|聞く|聴く|効く|利く|音声が耳に入る・尋ねるは「聞く」。
+訓|名曲の演奏を熱心に【き】く。|聴く|聞く|効く|利く|注意してじっくり耳を傾けるのは「聴く」。
+訓|この薬はよく【き】く。|効く|利く|聞く|聴く|薬や対策に効果があるのは「効く」。
+訓|古い友人と街で【あ】う。|会う|合う|遭う|逢う|人と面会するのは「会う」。
+訓|二人の意見がぴったり【あ】う。|合う|会う|遭う|合ふ|一致する・調和するのは「合う」。
+訓|思わぬ災難に【あ】う。|遭う|会う|合う|逢う|事故や災難などに遭遇するのは「遭う」。
+訓|太陽が東から【のぼ】る。|昇る|登る|上る|延る|空高く上がっていくのは「昇る」。
+訓|険しい山に【のぼ】る。|登る|昇る|上る|乗る|山や木・階段などを踏み上がっていくのは「登る」。
+訓|川の上流へ向かって【のぼ】る。|上る|登る|昇る|乗る|川をさかのぼる・都へ向かう・話題に出るのは「上る」。
+`.trim();
+
+    const RAW_GOJI = `
+長年の功績が認められ、盛大に【表賞】された。|表彰|標賞|評賞|表章|「表賞」は誤字。善行や功労を公に褒めたたえるのは「表彰」。
+どんな困難があっても【絶体】に諦めない。|絶対|絶隊|説対|舌対|「絶体」は誤字（「絶体絶命」は例外）。かならずは「絶対」。
+会議で新しい企画の【原安】を提出した。|原案|言案|現案|元案|「原安」は誤字。もとになる計画・下書きは「原案」。
+新製品の売り上げが【異乗】な伸びを見せた。|異常|以常|異状|意常|「異乗」は誤字。普通と大きく異なるさまは「異常」。
+事件の【真像】を明らかにするため調査する。|真相|真想|真層|心像|「真像」は誤字。物事の本当のありさまは「真相」。
+街の【美館】を損なわないよう配慮する。|美観|美冠|美完|美感|「美館」は誤字。美しい見栄えや景色は「美観」。
+災害への備えは【万善】を期している。|万全|満全|万前|満善|「万善」は誤字。少しの手落ちもないことは「万全」。
+古い建物が【廃許】と化している。|廃虚|配虚|廃居|拝虚|「廃許」は誤字。荒れ果てた跡は「廃虚」。
+新しい制度の効力が【判減】した。|半減|反減|班減|返減|「判減」は誤字。半分に減ることは「半減」。
+相手の厚意に甘えてしまい【恐宿】した。|恐縮|強縮|教縮|供縮|「恐宿」は誤字。おそれ多くて身がすくむのは「恐縮」。
+資料の【抜枠】を作成して配布した。|抜粋|抜酔|抜卒|抜萃|「抜枠」は誤字。書物などから要点を抜き出すのは「抜粋」。
+会場の熱気が最高潮に達し、大きな【感声】が上がった。|歓声|感性|喚声|完声|「感声」は誤字。喜びの叫び声は「歓声」。
+彼の【単的】な表現はとても分かりやすい。|端的|短的|担的|淡的|「単的」は誤字。要点をずばりと突くさまは「端的」。
+天候の回復を【既願】して山を登る。|祈願|記願|期願|機願|「既願」は誤字。神仏に願いをささげるのは「祈願」。
+両者の意見が対立し、解決の糸口が【困迷】している。|混迷|婚迷|根迷|懇迷|「困迷」は誤字。入り乱れて見通しが立たないさまは「混迷」。
+大切な書類を紛失しないよう厳重に【補管】する。|保管|保官|補完|保観|「補管」は誤字。責任を持ってしまっておくのは「保管」。
+契約の条件に違反すると【罰側】を受ける。|罰則|罰測|抜則|罰息|「罰側」は誤字。きまりを破ったときの制裁規定は「罰則」。
+自分の実力を過信せず【兼虚】に振る舞う。|謙虚|兼虚|賢虚|検虚|「兼虚」は誤字。控えめで素直なのは「謙虚」。
+仕事が【範雑】になったので手順を整理する。|煩雑|繁雑|半雑|反雑|「範雑」は誤字。こみいってわずらわしい意には「煩雑」を用いる。
+相手を説得するため根気よく【効渉】した。|交渉|交証|校渉|公渉|「効渉」は誤字。話し合って折り合いをつけるのは「交渉」。
+深夜の巡回を強化し、地域の安全を【各保】した。|確保|格保|拡保|確補|「各保」は誤字。しっかり保ち手に入れるのは「確保」。
+委員会の【設知】が正式に決定された。|設置|設値|設治|設地|「設知」は誤字。機関や設備などを設けて置くのは「設置」。
+長年の経験を活かして指導の【任無】にあたる。|任務|認務|仁務|任夢|「任無」は誤字。引き受けた務め・役目は「任務」。
+最新の技術を【区使】して新製品を開発する。|駆使|苦使|具使|句使|「区使」は誤字。思いのままに使いこなすのは「駆使」。
+伝統文化の【軽承】が大きな課題となっている。|継承|継章|敬承|掲承|「軽承」は誤字。前の代から受け継ぐのは「継承」。
+相手の【機顕】を損ねないように話す。|機嫌|気嫌|規嫌|機賢|「機顕」は誤字。気持ちのよしあしは「機嫌」。
+予算の削減により計画を【縮少】する。|縮小|宿小|熟小|祝小|「縮少」は誤字。規模や面積をちぢめて小さくするのは「縮小」。
+友人の忠告を素直に【受託】した。|受諾|授諾|需諾|主諾|申し出や忠告を受け入れるのは「受諾」（「受託」は頼まれた仕事などを引き受けること）。
+困難な課題に直面し、解決へ【専年】する。|専念|先念|宣念|戦念|「専年」は誤字。一つのことに心を集中するのは「専念」。
+事実と異なる報告を速やかに【訂生】する。|訂正|定正|呈正|低正|「訂生」は誤字。誤りを直すことは「訂正」。
+計画の推進にあたり、全員の【強賛】を得た。|協賛|共賛|教賛|供賛|「強賛」は誤字。趣旨に賛成して協力するのは「協賛」。
+相手の誤解を解くために【借明】する。|釈明|尺明|訳明|若明|「借明」は誤字。事情を説明して理解を求めるのは「釈明」。
+歴史の変遷を【少細】に調べる。|詳細|小細|承細|照細|「少細」は誤字。くわしくこまかいことは「詳細」。
+自然環境を保護し、資源を【穏存】する。|温存|恩存|音存|園存|「穏存」は誤字。そのままの状態で大切に保つのは「温存」。
+高い目標を掲げて努力を【係続】する。|継続|軽続|計続|敬続|「係続」は誤字。引き続いて行うことは「継続」。
+危険を察知して【足座】に避難した。|即座|測座|側座|息座|「足座」は誤字。その場でただちに行うことは「即座」。
+会場の空気を和らげるため【上談】を言う。|冗談|情談|常談|条談|「上談」は誤字。人を笑わせるための滑稽な話は「冗談」。
+古い記録を参照し、原因を【急明】する。|究明|休明|旧明|給明|「急明」は誤字。深く調べて明らかにするのは「究明」。
+地域の特産品の生産を【賞励】する。|奨励|勝励|招励|唱励|「賞励」は誤字。よいこととして勧め励ますのは「奨励」。
+相手の信頼を裏切る行為は【原禁】だ。|厳禁|言禁|減禁|限禁|「原禁」は誤字。厳しく禁じることは「厳禁」。
+複雑な機構を【改析】して改良する。|解析|開析|快析|戒析|「改析」は誤字。要素を分けて詳しく調べるのは「解析」。
+試験の合格を目指して【鍛練】を積む。|鍛錬|団錬|単錬|炭錬|「鍛練」は誤記。「鍛錬」の「錬」はかねへん（金）を用いる。
+被害の状況を正確に【把悪】する。|把握|破悪|波握|馬握|「把悪」は誤字。手でしっかり握りつかむ・理解するのは「把握」。
+不審な行動を【警改】して見張る。|警戒|軽戒|敬戒|系戒|「警改」は誤字。万一に備えて気をつけるのは「警戒」。
+新しい規則を厳格に【尊守】する。|遵守|準守|純守|巡守|「尊守」は誤字。決まりをよく守り従うのは「遵守」。
+商品の品質を長期にわたり【保正】する。|保証|保政|補証|保症|「保正」は誤字。間違いがないと請け合うのは「保証」。
+相手の意向を十分に【存重】して決める。|尊重|損重|村重|孫重|「存重」は誤字。重んじ敬うことは「尊重」。
+無理な要求をきっぱりと【許否】した。|拒否|巨否|去否|挙否|「許否」は誤り。受け入れず断るのは「拒否」。
+長時間の作業で疲労が【蓄責】した。|蓄積|竹積|逐積|築積|「蓄責」は誤字。積み重なりたまることは「蓄積」。
+自分の責任を他人に【転科】してはならない。|転嫁|展嫁|点嫁|典嫁|「転科」は誤字。罪や責任を他人に押し付けるのは「転嫁」。
+`.trim();
+
+    const RAW_OKURIGANA = `
+厳しい試練に【た】える。|堪える|堪る|堪へる|堪ゆる|「堪える（たえる）」は語尾の「える」を送る。
+古い約束を【たが】える。|違える|違る|違いえる|違へる|「違える（たがえる）」は「える」を送る。
+未知の記録に【いど】む。|挑む|挑みむ|挑う|挑る|「挑む（いどむ）」は活用語尾「む」を送る。
+美しい山並みを【なが】める。|眺める|眺る|眺めめる|眺むる|「眺める（ながめる）」は「める」を送る。
+これまでの常識を【くつがえ】す。|覆す|覆えす|覆がえす|覆る|「覆す（くつがえす）」は活用語尾「す」のみを送る。
+名残を【お】しむ。|惜しむ|惜む|惜みむ|惜しう|「惜しむ（おしむ）」は形容詞「惜しい」に関連するため「しむ」を送る。
+人々の心を【うるお】す。|潤す|潤おす|潤うす|潤る|「潤す（うるおす）」は「す」を送る（「潤う」「潤む」に対応）。
+重い責任を【にな】う。|担う|担なう|担ふ|担む|「担う（になう）」は「う」を送る。
+先人の教えを【おもんぱか】る。|慮る|慮かる|慮ぱかる|慮ばかる|「慮る（おもんぱかる）」は「る」のみを送る。
+亡き人の霊を【とむら】う。|弔う|弔らう|弔ふ|弔む|「弔う（とむらう）」は「う」を送る。
+相手を巧みに【あざむ】く。|欺く|欺むく|欺きく|欺ぐ|「欺く（あざむく）」は活用語尾「く」を送る。
+心の傷を静かに【いや】す。|癒やす|癒す|癒わす|癒える|「癒やす（いやす）」は自動詞「癒える」と対応するため「やす」を送る。
+物事の道理を【さと】る。|悟る|悟とる|悟う|悟りる|「悟る（さとる）」は「る」を送る。
+相手に対して【へりくだ】る。|謙る|謙だる|謙りる|謙しる|「謙る（へりくだる）」は「る」を送る。
+周囲の視線を【さえぎ】る。|遮る|遮ぎる|遮える|遮りる|「遮る（さえぎる）」は「る」を送る。
+毎日の仕事に【はげ】む。|励む|励みむ|励う|励げる|「励む（はげむ）」は「む」を送る。
+失敗を悔いて【あやま】る。|謝る|謝まる|謝りる|謝う|「謝る（あやまる）」は「る」を送る。
+固く口を【むす】ぶ。|結ぶ|結ぶう|結ぶる|結ぶむ|「結ぶ（むすぶ）」は活用語尾「ぶ」を送る。
+相手の悪意を【にく】む。|憎む|憎みむ|憎う|憎る|「憎む（にくむ）」は「む」を送る。
+人の気配を【うかが】う。|伺う|伺がう|伺ふ|伺む|「伺う（うかがう）」は「う」を送る。
+自分の誤りを【みと】める。|認める|認る|認めめる|認むる|「認める（みとめる）」は「める」を送る。
+手足を伸ばして【くつろ】ぐ。|寛ぐ|寛ろぐ|寛ぐう|寛く|「寛ぐ（くつろぐ）」は活用語尾「ぐ」を送る。
+長年の努力が【むく】われる。|報われる|報れる|報うれる|報おれる|「報われる」は動詞「報いる・報う」の受身形で「われる」を送る。
+計画の成功を【いの】る。|祈る|祈のる|祈りる|祈う|「祈る（いのる）」は活用語尾「る」を送る。
+部屋の隅を【は】く。|掃く|掃きく|掃う|掃ぐ|「掃く（はく）」は「く」を送る。
+自分の感情を【おさ】える。|抑える|抑る|抑へる|抑ゆる|「抑える（おさえる）」は「える」を送る。
+新しい時代を【ひら】く。|開く|開らく|開う|開ぐ|「開く（ひらく）」は活用語尾「く」のみを送る。
+高い山道を【くだ】る。|下る|下だる|下りる|下るう|「下る（くだる）」は「る」を送る。
+新しい計画を【おこな】う。|行う|行なう|行ふ|行む|「行う（おこなう）」の本則は「う」のみを送る（例外的に「行なう」もあるが基本は「行う」）。
+期限の締め切りが【せま】る。|迫る|迫まる|迫りる|迫う|「迫る（せまる）」は「る」を送る。
+資料を一箇所に【あつ】める。|集める|集る|集めめる|集むる|「集める（あつめる）」は「める」を送る。
+先輩の指示に【したが】う。|従う|従がう|従ふ|従む|「従う（したがう）」は「う」を送る。
+大切な荷物を【とど】ける。|届ける|届る|届けける|届くる|「届ける（とどける）」は「ける」を送る。
+自然の豊かさに【めぐ】まれる。|恵まれる|恵れる|恵むれる|恵まれるう|「恵まれる（めぐまれる）」は「まれる」を送る。
+自分の手で土を【ほ】る。|掘る|掘るう|掘りる|掘う|「掘る（ほる）」は「る」を送る。
+美しい花を【かざ】る。|飾る|飾ざる|飾りる|飾う|「飾る（かざる）」は「る」を送る。
+逃げた動物を【とら】える。|捕らえる|捕える|捕る|捕らへる|「捕らえる（とらえる）」は「らえる」を送る（「捕る」は「とる」）。
+冷たい風に【ふる】える。|震える|震る|震へる|震ゆる|「震える（ふるえる）」は「える」を送る。
+正しい道へ【みちび】く。|導く|導びく|導きく|導ぐ|「導く（みちびく）」は「く」を送る。
+相手の才能を【うやま】う。|敬う|敬まう|敬ふ|敬む|「敬う（うやまう）」は「う」を送る。
+危険な行為を【つつし】む。|慎む|慎しむ|慎みむ|慎むう|「慎む（つつしむ）」は本則「む」のみを送る。
+高い壁を【こ】える。|越える|越る|越へる|越ゆる|「越える（こえる）」は「える」を送る。
+古い歴史を【ふりかえ】る。|振り返る|振り帰る|振返る|振りかえる|複合語はそれぞれの音訓の送りがなを付け「振り返る」とする。
+事前の【もう】し合わせをする。|申し合わせ|申合わせ|申し合せ|申合せ|複合名詞の本則は「申し合わせ」（「申し」の「し」と「合わせ」の「わせ」を送る）。
+学校の【とりしま】りを行う。|取り締まり|取締り|取り締り|取締まり|本則は「取り締まり」（動詞「取り締まる」の連用形名詞）。
+書類の【うけと】りを書く。|受け取り|受取り|受け取|受取|本則は「受け取り」（ただし慣用で「受取」と書く場合もあるが試験基準は本則「受け取り」）。
+季節の【うつ】り変わりを感じる。|移り変わり|移変わり|移り変り|移変り|「移り変わり」はそれぞれの動詞の送りがなを付けて書く。
+会議の【ひきつ】ぎを行う。|引き継ぎ|引継ぎ|引き継|引継|「引き継ぎ」は「引き」と「継ぎ」の送りがなを両方付ける。
+商品の【う】り上げを伸ばす。|売り上げ|売上げ|売り上|売上|本則は「売り上げ」（「売り」と「上げ」の送りがなを送る）。
+大切な【おくりもの】を選ぶ。|贈り物|贈物|贈りもの|贈くり物|「贈り物」は「り」を送る（「贈る」から来た名詞）。
+`.trim();
+
+    const RAW_KAKITORI = `
+困難な状況を【ダカイ】する。|打開|大改|打改|打解|「打開」は行き詰まった状態を打ち破って切り開くこと。
+相手を【コウフン】させないよう話す。|興奮|興憤|高奮|広奮|「興奮」は感情が高ぶって勢いづくこと。
+地域の【シンコウ】に力を入れる。|振興|新興|進行|信仰|「振興」は事業や産業などを奮い起こして盛んにすること。
+事件の【シンソウ】を解明する。|真相|真想|真像|心相|「真相」は物事の本当のありさま。
+長年の【シュクガン】を果たす。|宿願|祝願|縮願|熟願|「宿願」は以前からずっと抱き続けている願い。
+発言の内容を【テッカイ】する。|撤回|鉄回|徹回|摘回|「撤回」は一度出した意見や方針を取り消すこと。
+相手の立場を【ソンチョウ】する。|尊重|存重|損重|村重|「尊重」は相手の価値や意向を重んじ敬うこと。
+規則を厳しく【ジュンシュ】する。|遵守|順守|尊守|純守|「遵守」はきまりをよく守り従うこと（「遵」は準2級配当漢字）。
+計画の【スイコウ】に全力を尽くす。|遂行|推敲|水行|垂行|「遂行」は任務や計画を最後までやりとげること。
+相手の【キゲン】を伺う。|機嫌|気兼|規見|基権|「機嫌」は気分のよしあし、また他人の気持ち。「嫌」は準2級配当漢字。
+建物の【コンリュウ】に関わる。|建立|建流|権立|混立|社寺や塔などを建てることを「建立（こんりゅう）」という。
+周囲の【フンイキ】が和やかだ。|雰囲気|粉囲気|分位気|風位気|「雰囲気」はその場を取り巻く空気・気分のこと。「雰」は準2級配当漢字。
+生活に【ヨユウ】を持つ。|余裕|与融|余融|予裕|「余裕」は時間・空間・気持ちにゆとりがあること。「裕」は準2級配当漢字。
+伝統的な【ジョウゾウ】酒を味わう。|醸造|上造|情造|常造|「醸造」は麹などを発酵させて酒などをつくること。「醸」は準2級配当漢字。
+日々の【タンレン】を欠かさない。|鍛錬|団練|単練|短練|「鍛錬」は心身や技をきびしくきたえること。「鍛」「錬」は3級・準2級範囲。
+相手への【ブジョク】を許さない。|侮辱|武辱|無辱|部辱|「侮辱」は相手を見下してはずかしめること。「侮」は準2級配当漢字。
+会議の【ギチョウ】を務める。|議長|義長|技長|儀長|「議長」は会議を進行・総括する長。
+新しい【キカク】を提案する。|企画|規格|気格|機画|「企画」は事を行おうとして計画を立てること。
+地域の【カンキョウ】を守る。|環境|官境|観境|完境|「環境」は周囲を取り巻く自然や社会の状況。
+経済の【ハッテン】に貢献する。|発展|発転|初展|法展|「発展」は勢いが盛んになり広がっていくこと。
+お互いの【リカイ】を深める。|理解|理会|利解|離解|「理解」は物事の意味や道理をのみこみ悟ること。
+最新の【シセツ】を見学する。|施設|私設|施説|史設|「施設」は目的のために設けられた設備・機関。
+責任の【ショザイ】を明確にする。|所在|所財|諸在|初在|「所在」は物や責任のあるところ。
+豊かな【ショウチョウ】として残る。|象徴|賞徴|小調|相張|「象徴」は抽象的な事柄を具体的な物で表すこと。
+問題の【カイケツ】を急ぐ。|解決|快決|改決|開決|「解決」はもつれた問題などをときほぐして決着をつけること。
+相手の【メイヨ】を傷つける。|名誉|明誉|命予|名与|「名誉」は優れた行いによって世間から受けるよい評判。
+厳しい【ヒハン】を受け止める。|批判|非判|比判|秘判|「批判」は物事の善悪や価値を吟味し判定・論評すること。
+十分な【キョウキュウ】を確保する。|供給|共給|協給|教給|「供給」は相手の求めに応じて品物や資源などをあてがうこと。
+社会への【コウケン】を果たす。|貢献|公献|高献|交献|「貢献」は社会や特定のもののために力を尽くして役立てること。「献」は準2級配当漢字。
+歴史的な【イサン】を受け継ぐ。|遺産|異産|移産|医産|「遺産」は先代から残された財産や文化。
+相手の【ケンリ】を侵害しない。|権利|権理|検利|憲利|「権利」はある事柄を主張し行使できる正当な資格。
+正確な【ソクテイ】を行う。|測定|即定|側定|足定|「測定」は長さ・重さ・数値などを計って定めること。
+社会の【チツジョ】を守る。|秩序|知序|地序|治序|「秩序」は物事の正しい順序やきまり。「秩」は準2級配当漢字。
+深い【カンメイ】を受けた。|感銘|感名|観明|完銘|「感銘」は心に深く刻まれて強く感動すること。「銘」は準2級配当漢字。
+事件の【ショウニン】として出廷する。|証人|賞人|承人|照人|「証人」は事実を見聞きしたことを証言する人。
+十分な【スイミン】をとる。|睡眠|水眠|垂眠|衰眠|「睡眠」は眠ること。「睡」は準2級配当漢字。
+厳しい【フキョウ】を乗り越える。|不況|不恐|不境|負況|「不況」は経済や景気が振るわない状態。
+最新の【ソウチ】を導入する。|装置|装値|創置|想置|「装置」は機械や設備を取り付けること、またその仕組み。
+お互いの【キョウリョク】が不可欠だ。|協力|強力|共力|教力|「協力」は心を合わせて同じ目的のために働くこと。
+自然の【キョウイ】に備える。|脅威|強威|協威|教威|「脅威」はおびやかされるような恐ろしい力や存在。
+仕事の【ノウリツ】を高める。|能率|脳率|農率|納率|「能率」は一定時間内にやり遂げられる仕事の割合。
+新しい【キジュン】を設ける。|基準|規準|機準|期準|「基準」は判断や比較のもとになる標準。
+相手の【タイド】に疑問を持つ。|態度|体度|対度|帯度|「態度」は物事に対処するときの身のこなしや心の構え。
+貴重な【シゲン】を大切にする。|資源|私源|始源|支源|「資源」は生産のもとになる材料や自然の恵み。
+文化の【コウリュウ】を深める。|交流|高流|交留|公流|「交流」は互いにゆききし交わること。
+将来の【テンボウ】を語る。|展望|天望|転望|点望|「展望」は遠くを見わたすこと、また将来の見通し。
+自分の【ケンカイ】を述べる。|見解|見界|検会|建解|「見解」は物事に対する見方や考え方。
+組織の【カイカク】を進める。|改革|改格|快革|開覚|「改革」は古い制度や仕組みを改めて新しくすること。
+相手の【シンライ】を勝ち取る。|信頼|真頼|親頼|新頼|「信頼」は相手を信じて頼りにすること。
+明確な【コンキョ】を示す。|根拠|根居|今拠|言拠|「根拠」は主張や行動のもとになるよりどころ。
+`.trim();
+
+    // =========================================================================
+    // 2. PARSE QUESTIONS INTO STRUCTURED POOL
+    // =========================================================================
+    const QUESTION_POOL = [];
+
+    function buildPool() {
+      let seq = 1;
+      function addQ(cat, type, prompt, target, answer, choices, explanation) {
+        QUESTION_POOL.push({
+          id: `Q-${String(seq++).padStart(3, '0')}`,
+          cat,
+          type,
+          prompt,
+          target,
+          answer,
+          choices,
+          explanation
+        });
+      }
+
+      RAW_YOMI.split('\n').forEach(line => {
+        if (!line.trim()) return;
+        const [prompt, ans, exp] = line.split('|');
+        const m = prompt.match(/【(.+?)】/);
+        addQ('yomi', 'input_kana', prompt, m ? m[1] : '', ans.trim(), [], exp.trim());
+      });
+
+      RAW_BUSHU.split('\n').forEach(line => {
+        if (!line.trim()) return;
+        const [kanji, ans, d1, d2, d3, exp] = line.split('|');
+        addQ('bushu', 'choice', kanji.trim(), kanji.trim(), ans.trim(), [ans.trim(), d1.trim(), d2.trim(), d3.trim()], exp.trim());
+      });
+
+      RAW_JUKUGO_CLEAN.split('\n').forEach(line => {
+        if (!line.trim()) return;
+        const [word, typeIdx, exp] = line.split('|');
+        const ans = JUKUGO_TYPES[Number(typeIdx)];
+        addQ('jukugo', 'choice_fixed', word.trim(), word.trim(), ans, [...JUKUGO_TYPES], exp.trim());
+      });
+
+      RAW_YOJI.split('\n').forEach(line => {
+        if (!line.trim()) return;
+        const [sub, prompt, ans, d1, d2, d3, exp] = line.split('|');
+        const fullPrompt = sub === 'A'
+          ? `空欄に当てはまる漢字を選び、四字熟語を完成させなさい：　${prompt.trim()}`
+          : `四字熟語「${prompt.trim()}」の意味として最も適切なものを選びなさい。`;
+        addQ('yoji', 'choice', fullPrompt, prompt.trim(), ans.trim(), [ans.trim(), d1.trim(), d2.trim(), d3.trim()], exp.trim());
+      });
+
+      RAW_TAIGI_RUIGI.split('\n').forEach(line => {
+        if (!line.trim()) return;
+        const [kind, word, ans, d1, d2, d3, exp] = line.split('|');
+        const label = kind === '対' ? '対義語' : '類義語';
+        const fullPrompt = `【${label}】「${word.trim()}」の${label}を選びなさい。`;
+        addQ('taigi_ruigi', 'choice', fullPrompt, word.trim(), ans.trim(), [ans.trim(), d1.trim(), d2.trim(), d3.trim()], exp.trim());
+      });
+
+      RAW_DOON_DOKUN.split('\n').forEach(line => {
+        if (!line.trim()) return;
+        const [kind, prompt, ans, d1, d2, d3, exp] = line.split('|');
+        const tag = kind === '音' ? '【同音異字】' : '【同訓異字】';
+        addQ('doon_dokun', 'choice', `${tag} ${prompt.trim()}`, ans.trim(), ans.trim(), [ans.trim(), d1.trim(), d2.trim(), d3.trim()], exp.trim());
+      });
+
+      RAW_GOJI.split('\n').forEach(line => {
+        if (!line.trim()) return;
+        const [prompt, ans, d1, d2, d3, exp] = line.split('|');
+        addQ('goji', 'choice', prompt.trim(), ans.trim(), ans.trim(), [ans.trim(), d1.trim(), d2.trim(), d3.trim()], exp.trim());
+      });
+
+      RAW_OKURIGANA.split('\n').forEach(line => {
+        if (!line.trim()) return;
+        const [prompt, ans, d1, d2, d3, exp] = line.split('|');
+        addQ('okurigana', 'choice', prompt.trim(), ans.trim(), ans.trim(), [ans.trim(), d1.trim(), d2.trim(), d3.trim()], exp.trim());
+      });
+
+      RAW_KAKITORI.split('\n').forEach(line => {
+        if (!line.trim()) return;
+        const [prompt, ans, d1, d2, d3, exp] = line.split('|');
+        addQ('kakitori', 'kakitori', prompt.trim(), ans.trim(), ans.trim(), [ans.trim(), d1.trim(), d2.trim(), d3.trim()], exp.trim());
+      });
+    }
+    buildPool();
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      selectedCats: CATEGORIES.map(c => c.id),
+      statsByQId: {},
+      bookmarks: [],
+      sessionsCount: 0,
+      lastResult: null
+    };
+
+    let activeQuiz = null;
+    let currentView = 'setup';
+    let currentResultFilter = 'all';
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.selectedCats) || appState.selectedCats.length === 0) {
+              appState.selectedCats = CATEGORIES.map(c => c.id);
+            }
+            if (!appState.statsByQId) appState.statsByQId = {};
+            if (!Array.isArray(appState.bookmarks)) appState.bookmarks = [];
+          }
+        } catch (e) {
+          // Ignore load error
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. UTILITIES (Normalization, Shuffle, Formatting)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeHiragana(str) {
+      if (!str) return '';
+      return str
+        .trim()
+        .replace(/[\s\u3000]/g, '')
+        .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+    }
+
+    function normalizeKanjiAnswer(str) {
+      if (!str) return '';
+      return str.trim().replace(/[\s\u3000]/g, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatPromptHtml(text, styleType) {
+      const safe = escapeHtml(text);
+      if (styleType === 'yomi') {
+        return safe.replace(/【(.+?)】/g, '<span class="target-mark">$1</span>');
+      }
+      return safe.replace(/【(.+?)】/g, '<span class="target-kata">$1</span>');
+    }
+
+    function getMissedIds() {
+      const set = new Set(appState.bookmarks || []);
+      Object.keys(appState.statsByQId).forEach(qid => {
+        const st = appState.statsByQId[qid];
+        if (st && st.attempts > 0 && st.lastCorrect === false) {
+          set.add(qid);
+        }
+      });
+      return Array.from(set);
+    }
+
+    // =========================================================================
+    // 5. UI RENDERERS: SUMMARY & SETUP
+    // =========================================================================
+    function renderSummaryStats() {
+      const elPool = document.getElementById('stat-pool-total');
+      const elAns = document.getElementById('stat-total-answered');
+      const elAcc = document.getElementById('stat-accuracy');
+      const elSess = document.getElementById('stat-session-count');
+      const elWeak = document.getElementById('stat-weakest');
+      const elMissed = document.getElementById('stat-missed-count');
+      const btnMissed = document.getElementById('btn-review-missed');
+
+      if (elPool) elPool.textContent = `${QUESTION_POOL.length} 問`;
+
+      let totalAttempts = 0;
+      let totalCorrect = 0;
+      const catStats = {};
+      CATEGORIES.forEach(c => { catStats[c.id] = { att: 0, cor: 0 }; });
+
+      QUESTION_POOL.forEach(q => {
+        const st = appState.statsByQId[q.id];
+        if (st && st.attempts > 0) {
+          totalAttempts += st.attempts;
+          totalCorrect += st.correct;
+          catStats[q.cat].att += st.attempts;
+          catStats[q.cat].cor += st.correct;
+        }
+      });
+
+      if (elAns) elAns.textContent = `${totalAttempts} 問`;
+      if (elSess) elSess.textContent = `演習回数: ${appState.sessionsCount || 0} 回`;
+      if (elAcc) {
+        elAcc.textContent = totalAttempts > 0 ? `${Math.round((totalCorrect / totalAttempts) * 100)}%` : '—';
+      }
+
+      let weakestCat = null;
+      let weakestRate = 101;
+      CATEGORIES.forEach(c => {
+        const cs = catStats[c.id];
+        if (cs.att > 0) {
+          const r = (cs.cor / cs.att) * 100;
+          if (r < weakestRate) {
+            weakestRate = r;
+            weakestCat = c;
+          }
+        }
+      });
+
+      if (elWeak) {
+        elWeak.textContent = weakestCat ? `${weakestCat.short}（${Math.round(weakestRate)}%）` : '未計測';
+      }
+
+      const missedIds = getMissedIds();
+      if (elMissed) elMissed.textContent = `要復習問題: ${missedIds.length} 問`;
+      if (btnMissed) {
+        btnMissed.textContent = `間違えた問題を復習 (${missedIds.length})`;
+        btnMissed.disabled = missedIds.length === 0;
+      }
+    }
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById('category-grid');
+      if (!grid) return;
+
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const isSelected = appState.selectedCats.includes(cat.id);
+        const catQs = QUESTION_POOL.filter(q => q.cat === cat.id);
+        let att = 0;
+        let cor = 0;
+        let mastered = 0;
+        catQs.forEach(q => {
+          const st = appState.statsByQId[q.id];
+          if (st && st.attempts > 0) {
+            att += st.attempts;
+            cor += st.correct;
+            if (st.lastCorrect) mastered++;
+          }
+        });
+        const rateText = att > 0 ? `正答率 ${Math.round((cor / att) * 100)}%` : '未演習';
+
+        return `
+          <div class="cat-card ${isSelected ? 'selected' : ''}">
+            <div class="cat-card-top">
+              <label class="cat-check-label">
+                <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleCategory('${cat.id}', this.checked)">
+                <div>
+                  <span class="cat-title">${escapeHtml(cat.name)}</span>
+                  <div class="cat-desc">${escapeHtml(cat.desc)}</div>
+                </div>
+              </label>
+            </div>
+            <div class="cat-meta">
+              <span>収録 ${catQs.length}問 ・ 習得 ${mastered}/${catQs.length}</span>
+              <span class="tag">${rateText}</span>
+              <button type="button" class="btn btn-sm" onclick="quickStartCategory('${cat.id}')">この分野だけ解く</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateStartSummary();
+    }
+
+    function updateStartSummary() {
+      const summary = document.getElementById('selected-pool-summary');
+      const err = document.getElementById('setup-error');
+      const startBtn = document.getElementById('btn-start-quiz');
+
+      const selectedQs = QUESTION_POOL.filter(q => appState.selectedCats.includes(q.cat));
+      const catCount = appState.selectedCats.length;
+
+      if (summary) {
+        summary.textContent = `現在 ${catCount}分野（計${selectedQs.length}問）が選択されています。`;
+      }
+      if (err) err.textContent = catCount === 0 ? '少なくとも1つの出題形式を選択してください。' : '';
+      if (startBtn) startBtn.disabled = catCount === 0;
+    }
+
+    function toggleCategory(catId, checked) {
+      if (checked) {
+        if (!appState.selectedCats.includes(catId)) appState.selectedCats.push(catId);
+      } else {
+        appState.selectedCats = appState.selectedCats.filter(id => id !== catId);
+      }
+      renderCategoryGrid();
+      saveAppState();
+    }
+
+    function selectAllCategories(flag) {
+      appState.selectedCats = flag ? CATEGORIES.map(c => c.id) : [];
+      renderCategoryGrid();
+      saveAppState();
+    }
+
+    function quickStartCategory(catId) {
+      appState.selectedCats = [catId];
+      renderCategoryGrid();
+      saveAppState();
+      startQuiz();
+    }
+
+    // =========================================================================
+    // 6. VIEW NAVIGATION
+    // =========================================================================
+    function switchView(viewName) {
+      currentView = viewName;
+      const views = ['setup', 'quiz', 'result', 'pool'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const nav = document.getElementById(`nav-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+        if (nav) nav.classList.toggle('btn-active', v === viewName);
+      });
+
+      const navQuiz = document.getElementById('nav-quiz');
+      if (navQuiz) navQuiz.classList.toggle('hidden', !activeQuiz);
+
+      const navResult = document.getElementById('nav-result');
+      if (navResult) navResult.classList.toggle('hidden', !appState.lastResult);
+
+      if (viewName === 'pool') renderPoolTable();
+      if (viewName === 'setup') {
+        renderSummaryStats();
+        renderCategoryGrid();
+      }
+    }
+
+    // =========================================================================
+    // 7. QUIZ ENGINE
+    // =========================================================================
+    function startQuiz(customPoolIds) {
+      const err = document.getElementById('setup-error');
+      let pool = [];
+
+      if (Array.isArray(customPoolIds) && customPoolIds.length > 0) {
+        const idSet = new Set(customPoolIds);
+        pool = QUESTION_POOL.filter(q => idSet.has(q.id));
+      } else {
+        pool = QUESTION_POOL.filter(q => appState.selectedCats.includes(q.cat));
+      }
+
+      if (pool.length === 0) {
+        if (err) err.textContent = '出題できる問題がありません。分野を選択してください。';
+        return;
+      }
+
+      const countVal = document.getElementById('cfg-count') ? document.getElementById('cfg-count').value : '10';
+      const orderVal = document.getElementById('cfg-order') ? document.getElementById('cfg-order').value : 'random';
+      const gradingMode = document.getElementById('cfg-grading') ? document.getElementById('cfg-grading').value : 'instant';
+      const kakitoriMode = document.getElementById('cfg-kakitori-mode') ? document.getElementById('cfg-kakitori-mode').value : 'choice';
+
+      let ordered = [...pool];
+      if (orderVal === 'random' || Array.isArray(customPoolIds)) {
+        ordered = shuffleArray(ordered);
+      } else if (orderVal === 'weak_first') {
+        ordered = shuffleArray(ordered).sort((a, b) => {
+          const sa = appState.statsByQId[a.id];
+          const sb = appState.statsByQId[b.id];
+          const scoreA = !sa ? 1 : (sa.lastCorrect === false ? 0 : 2);
+          const scoreB = !sb ? 1 : (sb.lastCorrect === false ? 0 : 2);
+          return scoreA - scoreB;
+        });
+      }
+
+      const targetCount = (Array.isArray(customPoolIds) || countVal === 'all')
+        ? ordered.length
+        : Math.min(Number(countVal), ordered.length);
+
+      const selectedQuestions = ordered.slice(0, targetCount);
+
+      const choicesMap = {};
+      selectedQuestions.forEach(q => {
+        if (q.type === 'choice_fixed') {
+          choicesMap[q.id] = [...q.choices];
+        } else if (q.choices && q.choices.length > 0) {
+          choicesMap[q.id] = shuffleArray(q.choices);
+        }
+      });
+
+      activeQuiz = {
+        questions: selectedQuestions,
+        index: 0,
+        answers: {},
+        checked: {},
+        choicesMap,
+        gradingMode,
+        kakitoriMode
+      };
+
+      switchView('quiz');
+      renderActiveQuestion();
+    }
+
+    function startMissedReview() {
+      const missed = getMissedIds();
+      if (missed.length === 0) return;
+      startQuiz(missed);
+    }
+
+    function renderActiveQuestion() {
+      if (!activeQuiz) return;
+      const q = activeQuiz.questions[activeQuiz.index];
+      const total = activeQuiz.questions.length;
+      const catObj = CATEGORIES.find(c => c.id === q.cat);
+
+      const elProgText = document.getElementById('q-progress-text');
+      const elLiveScore = document.getElementById('q-live-score');
+      const elProgFill = document.getElementById('q-progress-fill');
+      const elCatLabel = document.getElementById('q-cat-label');
+      const elIdTag = document.getElementById('q-id-tag');
+      const elInstr = document.getElementById('q-instruction');
+      const elPromptWrap = document.getElementById('q-prompt-wrap');
+      const elAnsArea = document.getElementById('q-answer-area');
+      const elKanaWrap = document.getElementById('kana-keyboard-wrap');
+      const elFeedback = document.getElementById('q-feedback');
+      const btnBookmark = document.getElementById('btn-toggle-bookmark');
+
+      if (elProgText) elProgText.textContent = `第 ${activeQuiz.index + 1} 問 / ${total} 問`;
+      if (elProgFill) elProgFill.style.width = `${Math.round(((activeQuiz.index + 1) / total) * 100)}%`;
+
+      let checkedCount = 0;
+      let correctCount = 0;
+      activeQuiz.questions.forEach(item => {
+        if (activeQuiz.checked[item.id] !== undefined) {
+          checkedCount++;
+          if (activeQuiz.checked[item.id]) correctCount++;
+        }
+      });
+      if (elLiveScore) {
+        elLiveScore.textContent = activeQuiz.gradingMode === 'instant'
+          ? `現在の正解数: ${correctCount} / ${checkedCount} 問`
+          : `解答済み: ${Object.keys(activeQuiz.answers).length} / ${total} 問`;
+      }
+
+      if (elCatLabel) elCatLabel.textContent = catObj ? catObj.name : q.cat;
+      if (elIdTag) elIdTag.textContent = q.id;
+      if (elInstr) elInstr.textContent = catObj ? catObj.instruction : '';
+
+      const isBookmarked = appState.bookmarks.includes(q.id);
+      if (btnBookmark) {
+        btnBookmark.textContent = isBookmarked ? '要復習に登録済み' : '要復習に追加';
+        btnBookmark.classList.toggle('btn-tertiary', isBookmarked);
+      }
+
+      if (elPromptWrap) {
+        if (q.cat === 'bushu' || q.cat === 'jukugo') {
+          elPromptWrap.innerHTML = `<div class="q-specimen">${escapeHtml(q.prompt)}</div>`;
+        } else {
+          elPromptWrap.innerHTML = `<p class="q-prompt">${formatPromptHtml(q.prompt, q.cat)}</p>`;
+        }
+      }
+
+      const userAns = activeQuiz.answers[q.id] || '';
+      const isChecked = activeQuiz.checked[q.id] !== undefined;
+      const useDirectInput = q.type === 'input_kana' || (q.type === 'kakitori' && activeQuiz.kakitoriMode === 'input');
+      const elDirectWrap = document.getElementById('direct-input-wrap');
+      const elDirectLabel = document.getElementById('direct-answer-label');
+      const elDirectInp = document.getElementById('direct-answer-input');
+
+      if (useDirectInput) {
+        const isYomi = q.type === 'input_kana';
+        if (elAnsArea) {
+          elAnsArea.innerHTML = '';
+          elAnsArea.classList.add('hidden');
+        }
+        if (elDirectWrap) elDirectWrap.classList.remove('hidden');
+        if (elDirectLabel) elDirectLabel.textContent = isYomi ? '読み（ひらがなで入力）' : '書き取り（漢字で入力）';
+        if (elDirectInp) {
+          elDirectInp.value = userAns;
+          elDirectInp.placeholder = isYomi ? '例：けんちょ（Enterで確定）' : '漢字に変換して入力';
+          elDirectInp.disabled = isChecked;
+          if (!isChecked) {
+            setTimeout(() => { elDirectInp.focus(); }, 30);
+          }
+        }
+        if (elKanaWrap) {
+          elKanaWrap.classList.toggle('hidden', !isYomi || isChecked);
+        }
+      } else {
+        if (elDirectWrap) elDirectWrap.classList.add('hidden');
+        if (elKanaWrap) elKanaWrap.classList.add('hidden');
+        if (elAnsArea) {
+          elAnsArea.classList.remove('hidden');
+          const opts = activeQuiz.choicesMap[q.id] || q.choices;
+          const isStack = q.cat === 'jukugo' || (q.cat === 'yoji' && opts.some(o => o.length > 10));
+          const containerCls = isStack ? 'choices-stack' : 'choices-grid';
+          const labels = ['1', '2', '3', '4', '5'];
+
+          elAnsArea.innerHTML = `
+            <div class="${containerCls}">
+              ${opts.map((opt, idx) => {
+                let cls = 'choice-btn';
+                if (isChecked) {
+                  if (opt === q.answer) cls += ' correct';
+                  else if (opt === userAns) cls += ' wrong';
+                } else if (opt === userAns) {
+                  cls += ' selected';
+                }
+                const safeOpt = escapeHtml(opt);
+                return `
+                  <button type="button"
+                    class="${cls}"
+                    ${isChecked ? 'disabled' : ''}
+                    onclick="selectChoice(${idx})">
+                    <span class="choice-index">${labels[idx] || idx + 1}</span>
+                    <span>${safeOpt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+      }
+
+      if (elFeedback) {
+        if (isChecked) {
+          const isOk = activeQuiz.checked[q.id];
+          elFeedback.className = `feedback-box ${isOk ? 'is-correct' : 'is-wrong'}`;
+          elFeedback.innerHTML = `
+            <div class="feedback-title ${isOk ? 'ok' : 'ng'}">${isOk ? '○ 正解' : '× 不正解'}</div>
+            <div style="font-size:0.9375rem;">
+              <strong>正答：</strong><span style="font-family:var(--font-headline); font-weight:700;">${escapeHtml(q.answer)}</span>
+              ${!isOk && userAns ? `<span style="margin-left: var(--space-md); color:var(--on-surface-variant);">あなたの解答：${escapeHtml(userAns)}</span>` : ''}
+            </div>
+            <div style="font-size:0.875rem; color:var(--on-surface);">${escapeHtml(q.explanation)}</div>
+          `;
+        } else {
+          elFeedback.className = 'feedback-box hidden';
+          elFeedback.innerHTML = '';
+        }
+      }
+
+      const btnPrev = document.getElementById('btn-prev-q');
+      const btnSubmit = document.getElementById('btn-submit-answer');
+      const btnNext = document.getElementById('btn-next-q');
+      const btnFinish = document.getElementById('btn-finish-quiz');
+      const isLast = activeQuiz.index === total - 1;
+
+      if (btnPrev) btnPrev.disabled = activeQuiz.index === 0;
+
+      if (activeQuiz.gradingMode === 'instant') {
+        if (btnSubmit) {
+          btnSubmit.classList.toggle('hidden', isChecked);
+          btnSubmit.disabled = !userAns.trim();
+        }
+        if (btnNext) btnNext.classList.toggle('hidden', !isChecked || isLast);
+        if (btnFinish) btnFinish.classList.toggle('hidden', !isChecked || !isLast);
+      } else {
+        if (btnSubmit) btnSubmit.classList.add('hidden');
+        if (btnNext) btnNext.classList.toggle('hidden', isLast);
+        if (btnFinish) btnFinish.classList.toggle('hidden', !isLast);
+      }
+    }
+
+    function selectChoice(idx) {
+      if (!activeQuiz) return;
+      const q = activeQuiz.questions[activeQuiz.index];
+      if (activeQuiz.checked[q.id] !== undefined) return;
+      const opts = activeQuiz.choicesMap[q.id] || q.choices;
+      activeQuiz.answers[q.id] = opts[idx];
+
+      if (activeQuiz.gradingMode === 'instant') {
+        submitCurrentAnswer();
+      } else {
+        renderActiveQuestion();
+      }
+    }
+
+    function handleDirectInput(val) {
+      if (!activeQuiz) return;
+      const q = activeQuiz.questions[activeQuiz.index];
+      activeQuiz.answers[q.id] = val;
+      const btnSubmit = document.getElementById('btn-submit-answer');
+      if (btnSubmit && activeQuiz.gradingMode === 'instant') {
+        btnSubmit.disabled = !val.trim();
+      }
+    }
+
+    function handleDirectKeydown(e) {
+      if (e.key === 'Enter' && !e.isComposing) {
+        e.preventDefault();
+        if (!activeQuiz) return;
+        const q = activeQuiz.questions[activeQuiz.index];
+        if (activeQuiz.gradingMode === 'instant') {
+          if (activeQuiz.checked[q.id] !== undefined) {
+            if (activeQuiz.index < activeQuiz.questions.length - 1) moveQuestion(1);
+            else finishQuiz();
+          } else if ((activeQuiz.answers[q.id] || '').trim()) {
+            submitCurrentAnswer();
+          }
+        } else {
+          if (activeQuiz.index < activeQuiz.questions.length - 1) moveQuestion(1);
+        }
+      }
+    }
+
+    function checkQuestionCorrect(q, rawUserAns) {
+      if (!rawUserAns) return false;
+      if (q.type === 'input_kana') {
+        return normalizeHiragana(rawUserAns) === normalizeHiragana(q.answer);
+      }
+      if (q.type === 'kakitori') {
+        return normalizeKanjiAnswer(rawUserAns) === normalizeKanjiAnswer(q.answer);
+      }
+      return rawUserAns === q.answer;
+    }
+
+    function recordStat(qId, isCorrect) {
+      const prev = appState.statsByQId[qId] || { attempts: 0, correct: 0, lastCorrect: null };
+      prev.attempts += 1;
+      if (isCorrect) prev.correct += 1;
+      prev.lastCorrect = isCorrect;
+      appState.statsByQId[qId] = prev;
+    }
+
+    function submitCurrentAnswer() {
+      if (!activeQuiz) return;
+      const q = activeQuiz.questions[activeQuiz.index];
+      const userAns = activeQuiz.answers[q.id] || '';
+      if (!userAns.trim()) return;
+
+      const isOk = checkQuestionCorrect(q, userAns);
+      activeQuiz.checked[q.id] = isOk;
+      recordStat(q.id, isOk);
+      saveAppState();
+      renderSummaryStats();
+      renderActiveQuestion();
+    }
+
+    function moveQuestion(delta) {
+      if (!activeQuiz) return;
+      const next = activeQuiz.index + delta;
+      if (next >= 0 && next < activeQuiz.questions.length) {
+        activeQuiz.index = next;
+        renderActiveQuestion();
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      if (!activeQuiz) return;
+      const q = activeQuiz.questions[activeQuiz.index];
+      const idx = appState.bookmarks.indexOf(q.id);
+      if (idx >= 0) appState.bookmarks.splice(idx, 1);
+      else appState.bookmarks.push(q.id);
+      saveAppState();
+      renderSummaryStats();
+      renderActiveQuestion();
+    }
+
+    function abortQuiz(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'もう一度押すと中断します';
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'テストを中断して戻る';
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'テストを中断して戻る';
+      activeQuiz = null;
+      switchView('setup');
+    }
+
+    function finishQuiz() {
+      if (!activeQuiz) return;
+      const items = activeQuiz.questions.map(q => {
+        const userAns = activeQuiz.answers[q.id] || '';
+        let isOk = activeQuiz.checked[q.id];
+        if (isOk === undefined) {
+          isOk = checkQuestionCorrect(q, userAns);
+          recordStat(q.id, isOk);
+        }
+        return { qId: q.id, userAns, isCorrect: isOk };
+      });
+
+      appState.sessionsCount = (appState.sessionsCount || 0) + 1;
+      appState.lastResult = {
+        timestamp: Date.now(),
+        gradingMode: activeQuiz.gradingMode,
+        items
+      };
+      activeQuiz = null;
+      saveAppState();
+      renderSummaryStats();
+      renderResultView();
+      switchView('result');
+    }
+
+    // =========================================================================
+    // 8. HIRAGANA ON-SCREEN KEYBOARD (For Yomi direct input)
+    // =========================================================================
+    const KANA_CHARS = [
+      'あ','い','う','え','お',
+      'か','き','く','け','こ',
+      'さ','し','す','せ','そ',
+      'た','ち','つ','て','と',
+      'な','に','ぬ','ね','の',
+      'は','ひ','ふ','へ','ほ',
+      'ま','み','む','め','も',
+      'や','ゆ','よ','ら','り',
+      'る','れ','ろ','わ','を',
+      'ん','ー'
+    ];
+    const DAKUTEN_MAP = {
+      'か':'が','き':'ぎ','く':'ぐ','け':'げ','こ':'ご',
+      'さ':'ざ','し':'じ','す':'ず','せ':'ぜ','そ':'ぞ',
+      'た':'だ','ち':'ぢ','つ':'づ','て':'で','と':'ど',
+      'は':'ば','ひ':'び','ふ':'ぶ','へ':'べ','ほ':'ぼ',
+      'が':'か','ぎ':'き','ぐ':'く','げ':'け','ご':'こ',
+      'ざ':'さ','じ':'し','ず':'す','ぜ':'せ','ぞ':'そ',
+      'だ':'た','ぢ':'ち','づ':'つ','で':'て','ど':'と',
+      'ば':'は','び':'ひ','ぶ':'ふ','べ':'へ','ぼ':'ほ'
+    };
+    const HANDAKUTEN_MAP = {
+      'は':'ぱ','ひ':'ぴ','ふ':'ぷ','へ':'ぺ','ほ':'ぽ',
+      'ば':'ぱ','び':'ぴ','ぶ':'ぷ','べ':'ぺ','ぽ':'ほ',
+      'ぱ':'は','ぴ':'ひ','ぷ':'ふ','ぺ':'へ','ぽ':'ほ'
+    };
+    const SMALL_MAP = {
+      'や':'ゃ','ゆ':'ゅ','よ':'ょ','つ':'っ','あ':'ぁ','い':'ぃ','う':'ぅ','え':'ぇ','お':'ぉ',
+      'ゃ':'や','ゅ':'ゆ','ょ':'よ','っ':'つ','ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お'
+    };
+
+    function initKanaKeyboard() {
+      const grid = document.getElementById('kana-grid');
+      if (!grid) return;
+      grid.innerHTML = KANA_CHARS.map(ch =>
+        `<button type="button" class="kana-key" onclick="kanaAppend('${ch}')">${ch}</button>`
+      ).join('');
+    }
+
+    function kanaAppend(ch) {
+      const inp = document.getElementById('direct-answer-input');
+      if (!inp || inp.disabled) return;
+      inp.value += ch;
+      handleDirectInput(inp.value);
+      inp.focus();
+    }
+
+    function kanaBackspace() {
+      const inp = document.getElementById('direct-answer-input');
+      if (!inp || inp.disabled) return;
+      inp.value = inp.value.slice(0, -1);
+      handleDirectInput(inp.value);
+      inp.focus();
+    }
+
+    function kanaClear() {
+      const inp = document.getElementById('direct-answer-input');
+      if (!inp || inp.disabled) return;
+      inp.value = '';
+      handleDirectInput('');
+      inp.focus();
+    }
+
+    function kanaModifyLast(kind) {
+      const inp = document.getElementById('direct-answer-input');
+      if (!inp || inp.disabled || !inp.value) return;
+      const last = inp.value.slice(-1);
+      const map = kind === 'dakuten' ? DAKUTEN_MAP : (kind === 'handakuten' ? HANDAKUTEN_MAP : SMALL_MAP);
+      if (map[last]) {
+        inp.value = inp.value.slice(0, -1) + map[last];
+        handleDirectInput(inp.value);
+      }
+      inp.focus();
+    }
+
+    // =========================================================================
+    // 9. RESULTS VIEW
+    // =========================================================================
+    function renderResultView() {
+      const res = appState.lastResult;
+      if (!res) return;
+
+      const total = res.items.length;
+      const correct = res.items.filter(i => i.isCorrect).length;
+      const rate = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      const elScore = document.getElementById('res-score');
+      const elRate = document.getElementById('res-rate');
+      const elVerdict = document.getElementById('res-verdict');
+      const elVerdictNote = document.getElementById('res-verdict-note');
+      const elCatsCount = document.getElementById('res-cats-count');
+      const elModeNote = document.getElementById('res-mode-note');
+      const btnRetryWrong = document.getElementById('btn-retry-wrong');
+
+      if (elScore) elScore.textContent = `${correct} / ${total}`;
+      if (elRate) elRate.textContent = `正答率 ${rate}%`;
+      if (elVerdict) {
+        elVerdict.textContent = rate >= 70 ? '合格圏内' : '要強化';
+        elVerdict.style.color = rate >= 70 ? 'var(--positive)' : 'var(--tertiary)';
+      }
+      if (elVerdictNote) {
+        elVerdictNote.textContent = rate >= 70
+          ? '準2級合格目安（70%以上）に達しています。'
+          : '誤答を確認し、70%以上を目指して再演習しましょう。';
+      }
+
+      const catSet = new Set(res.items.map(it => {
+        const q = QUESTION_POOL.find(x => x.id === it.qId);
+        return q ? q.cat : '';
+      }));
+      if (elCatsCount) elCatsCount.textContent = `${catSet.size} 分野`;
+      if (elModeNote) elModeNote.textContent = res.gradingMode === 'instant' ? 'リアルタイム採点' : '本番形式一括採点';
+
+      const wrongCount = res.items.filter(i => !i.isCorrect).length;
+      if (btnRetryWrong) {
+        btnRetryWrong.disabled = wrongCount === 0;
+        btnRetryWrong.textContent = `間違えた問題だけ再挑戦 (${wrongCount})`;
+      }
+
+      filterResults('all');
+    }
+
+    function filterResults(mode) {
+      currentResultFilter = mode;
+      ['all', 'ng', 'ok'].forEach(m => {
+        const b = document.getElementById(`filter-res-${m}`);
+        if (b) b.classList.toggle('btn-active', m === mode);
+      });
+
+      const list = document.getElementById('result-review-list');
+      if (!list || !appState.lastResult) return;
+
+      const filtered = appState.lastResult.items.filter(it => {
+        if (mode === 'ok') return it.isCorrect;
+        if (mode === 'ng') return !it.isCorrect;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="washi-card">該当する問題はありません。</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(it => {
+        const q = QUESTION_POOL.find(x => x.id === it.qId);
+        if (!q) return '';
+        const catObj = CATEGORIES.find(c => c.id === q.cat);
+        return `
+          <article class="review-item ${it.isCorrect ? 'ok' : 'ng'}">
+            <div class="review-top">
+              <div style="display:flex; gap:var(--space-sm); align-items:center; flex-wrap:wrap;">
+                <span class="tag">${catObj ? escapeHtml(catObj.short) : ''}</span>
+                <span class="tag">${escapeHtml(q.id)}</span>
+                <strong style="color:${it.isCorrect ? 'var(--positive)' : 'var(--error)'};">
+                  ${it.isCorrect ? '○ 正解' : '× 不正解'}
+                </strong>
+              </div>
+            </div>
+            <div style="font-family:var(--font-headline); font-size:1.0625rem;">
+              ${formatPromptHtml(q.prompt, q.cat)}
+            </div>
+            <div class="review-ans-row">
+              <span><strong>正答：</strong>${escapeHtml(q.answer)}</span>
+              <span style="color:var(--on-surface-variant);">
+                <strong>あなたの解答：</strong>${it.userAns ? escapeHtml(it.userAns) : '（未解答）'}
+              </span>
+            </div>
+            <div style="font-size:0.875rem; color:var(--on-surface-variant);">
+              ${escapeHtml(q.explanation)}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function retryWrongFromResult() {
+      if (!appState.lastResult) return;
+      const wrongIds = appState.lastResult.items.filter(i => !i.isCorrect).map(i => i.qId);
+      if (wrongIds.length > 0) startQuiz(wrongIds);
+    }
+
+    // =========================================================================
+    // 10. POOL EXPLORER VIEW
+    // =========================================================================
+    function initPoolCategorySelect() {
+      const sel = document.getElementById('pool-cat-select');
+      if (!sel) return;
+      CATEGORIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `${c.name}（50問）`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderPoolTable() {
+      const catVal = document.getElementById('pool-cat-select') ? document.getElementById('pool-cat-select').value : 'all';
+      const searchVal = (document.getElementById('pool-search-input') ? document.getElementById('pool-search-input').value : '').trim().toLowerCase();
+      const statusVal = document.getElementById('pool-status-select') ? document.getElementById('pool-status-select').value : 'all';
+
+      const missedSet = new Set(getMissedIds());
+      const matched = QUESTION_POOL.filter(q => {
+        if (catVal !== 'all' && q.cat !== catVal) return false;
+        if (statusVal === 'missed' && !missedSet.has(q.id)) return false;
+        if (statusVal === 'unseen') {
+          const st = appState.statsByQId[q.id];
+          if (st && st.attempts > 0) return false;
+        }
+        if (searchVal) {
+          const hay = `${q.id} ${q.prompt} ${q.answer} ${q.explanation}`.toLowerCase();
+          if (!hay.includes(searchVal)) return false;
+        }
+        return true;
+      });
+
+      const elCount = document.getElementById('pool-match-count');
+      if (elCount) elCount.textContent = `表示件数: ${matched.length} 問 / 全 ${QUESTION_POOL.length} 問`;
+
+      const tbody = document.getElementById('pool-table-body');
+      if (!tbody) return;
+
+      if (matched.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--on-surface-variant);">条件に一致する問題が見つかりませんでした。検索条件を変更してください。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = matched.map(q => {
+        const catObj = CATEGORIES.find(c => c.id === q.cat);
+        return `
+          <tr>
+            <td><span class="tag">${catObj ? escapeHtml(catObj.short) : ''}</span><br><small style="color:var(--on-surface-variant);">${escapeHtml(q.id)}</small></td>
+            <td>${formatPromptHtml(q.prompt, q.cat)}</td>
+            <td><strong>${escapeHtml(q.answer)}</strong></td>
+            <td style="color:var(--on-surface-variant);">${escapeHtml(q.explanation)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. RESET & INITIALIZATION
+    // =========================================================================
+    function handleResetHistory(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'もう一度押すと履歴を消去';
+        btn.classList.add('btn-tertiary');
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = 'false';
+            btn.textContent = '学習履歴をリセット';
+            btn.classList.remove('btn-tertiary');
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '学習履歴をリセット';
+      btn.classList.remove('btn-tertiary');
+
+      appState.statsByQId = {};
+      appState.bookmarks = [];
+      appState.sessionsCount = 0;
+      appState.lastResult = null;
+      saveAppState();
+      renderSummaryStats();
+      renderCategoryGrid();
+      if (currentView === 'pool') renderPoolTable();
+      if (currentView === 'result') switchView('setup');
+      const navResult = document.getElementById('nav-result');
+      if (navResult) navResult.classList.add('hidden');
+    }
+
+    async function initApp() {
+      await loadAppState();
+      initKanaKeyboard();
+      initPoolCategorySelect();
+      renderSummaryStats();
+      renderCategoryGrid();
+      if (appState.lastResult) {
+        renderResultView();
+      }
+      switchView('setup');
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

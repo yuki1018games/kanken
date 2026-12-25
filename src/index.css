@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+  --font-body: 'Noto Sans JP', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans JP', monospace;
+
+  --color-washi: #f4f1ea;
+  --color-clay-low: #ebe6db;
+  --color-clay: #e3ddd0;
+  --color-clay-high: #d9d1c2;
+  --color-sumi: #1c1b18;
+  --color-ink-muted: #5e5a51;
+  --color-rule: #d2cbbd;
+  --color-moss: #4a5d46;
+  --color-moss-bg: #e4ebe2;
+  --color-vermilion: #9e3b2b;
+  --color-error-ink: #9e2a22;
+  --color-error-bg: #f3e2e0;
+  --color-ochre: #8a6f48;
+  --color-ochre-bg: #efe8d8;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    background-color: var(--color-washi);
+    color: var(--color-sumi);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-washi);
+    color: var(--color-sumi);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sumi);
+    outline-offset: 2px;
+  }
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.seal-stamp {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.16em;
+  user-select: none;
+}
+
+.target-mark {
+  border-bottom: 2px solid var(--color-vermilion);
+  padding: 0 4px;
+  font-weight: 700;
+  color: var(--color-sumi);
+}
+
+.target-kata {
+  display: inline-block;
+  background-color: var(--color-washi);
+  border: 1px solid var(--color-sumi);
+  padding: 0 7px;
+  margin: 0 3px;
+  font-weight: 700;
+  border-radius: 2px;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

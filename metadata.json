@@ -1,0 +1,6 @@
+{
+  "name": "漢検準二級 実戦演習帳",
+  "description": "公式出題形式（大問一〜九・全450問）に準拠した漢検準二級のインタラクティブ実戦演習アプリ。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
